@@ -15,7 +15,34 @@ import {
     showWeatherIcon, showForecast, showsearchResult
 } from "./weather.js";
 
-
+ let retryAction = null; 
+ async function retryCityWeather(latitude, longitude, city) {
+    loadingEffect.classList.add("active");
+   try{
+      const retryData= await getForecastData(
+        latitude,
+        longitude
+       );             
+    displayCurrentWeather(retryData);
+    showForecast(retryData);
+    getWeatherCondition(retryData);
+    showWeatherIcon(
+    retryData.current.weather_code,
+    retryData.current.is_day
+    );
+    updateDate(retryData);
+    cityName.textContent = city;
+    cityLocation.textContent = city;
+    retryAction = null;
+    }catch(error){
+     showError("Unable to fetch weather data. Please try again.",
+             "Weather Unavailable");
+     }
+    finally {
+        loadingEffect.classList.remove("active");
+        
+    }
+ }
 // 1. HELPER FUNCTIONS
 
 function updateDate(newData) {
@@ -49,7 +76,6 @@ function getUserLocation() {
                     );
 
                     const address = userData.address || {};
-                     console.log(userData.address);
                     const locationName =
                         address.city ||
                         address.town ||
@@ -86,7 +112,6 @@ function getUserLocation() {
 
                 } catch (error) {
                     console.log("Fetch error:", error.message);
-
                     showError(
                         "Unable to fetch weather data. Please try again.",
                         "Weather Unavailable"
@@ -166,15 +191,19 @@ searchInput.addEventListener("input", (event) => {
 
                     updateDate(forecastData);
 
-                    cityName.textContent = place.name;
-                    cityLocation.textContent = place.name;
+                    cityName.textContent = city.name;
+                    cityLocation.textContent = city.name;
 
                 } catch (error) {
                     console.log("Weather Error:", error.message);
-
                     showError(
                         "Unable to fetch weather data. Please try again.",
                         "Weather Unavailable"
+                    );
+                     retryAction = () => retryCityWeather(
+                                   place.latitude,
+                                   place.longitude,
+                                   place.name
                     );
 
                 } finally {
@@ -209,11 +238,9 @@ myLocation.addEventListener("click", () => {
 
 tryAgain.addEventListener("click", () => {
     errorModal.classList.remove("active");
-
-    locationBtn.disabled = true;
-    locationBtn.innerText = "Processing...";
-
-    getUserLocation();
+    if(typeof retryAction === "function"){
+    retryAction();
+    }
 });
 
 

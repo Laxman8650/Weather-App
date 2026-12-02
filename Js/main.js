@@ -187,6 +187,7 @@ searchInput.addEventListener("input", (event) => {
         } catch (error) {
             console.log("Search Error:", error);
             searchOverlay.classList.remove("active");
+            searchInput.value = "";
             showError(
                 "This Search is not available",
                 "Search Unavailable"
@@ -238,4 +239,7 @@ searchOverlay.addEventListener("mouseover", (event) => {
 
 closeBtn.addEventListener("click", () => {
     errorModal.classList.remove("active");
+    searchInput.value = "";
+    searchResult.innerHTML = "";
+    clearTimeout(timerId);
 });

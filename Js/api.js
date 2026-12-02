@@ -5,11 +5,11 @@ export async function getWeatherData(city){
     if(!response.ok){
         throw new Error(`HTTP error! Status: ${response.status}`);
     }
-    if(!data.results || !Array.isArray(data.results)){
+     const data = await response.json();
+     console.log(data);
+    if(!data || typeof data !=="object" || (data.results !== undefined && !Array.isArray(data.results))){
       throw new Error("Invalid API Response"); 
     }
-    
-    const data = await response.json();
     return data;
 }
 export async function getForecastData(latitude,longitude) {
@@ -18,6 +18,7 @@ export async function getForecastData(latitude,longitude) {
     if(!response.ok){
         throw new Error(`HTTP error! Status: ${response.status}`);
     }
+    const forecastData = await response.json();
     if (
     !forecastData ||
     typeof forecastData !== "object" ||
@@ -26,7 +27,6 @@ export async function getForecastData(latitude,longitude) {
 ) {
     throw new Error("Invalid API Response");
 }
-    const forecastData = await response.json();
     return forecastData;
 }
 
@@ -36,10 +36,10 @@ export async function getLocationName(latitude,longitude){
     if(!response.ok){
         throw new Error(`HTTP error! Status: ${response.status}`);
     }
+    const userLocation = await response.json();
     if(!userLocation || typeof userLocation !== "object" || !userLocation.address || typeof userLocation.address !== "object"  ||
     !userLocation.display_name || typeof userLocation.display_name !== "string" ){
       throw new Error("Invalid API Response");
     }
-    const userLocation = await response.json();
     return userLocation;
 }

@@ -49,7 +49,7 @@ function getUserLocation() {
                     );
 
                     const address = userData.address || {};
-
+                     console.log(userData.address);
                     const locationName =
                         address.city ||
                         address.town ||

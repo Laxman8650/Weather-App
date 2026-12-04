@@ -43,6 +43,32 @@ import {
         
     }
  }
+ async function retryLocationWeather(latitude, longitude) {
+    loadingEffect.classList.add("active");
+     try{
+      const locationData= await getForecastData(
+        latitude,
+        longitude
+       );             
+    displayCurrentWeather(locationData);
+    showForecast(locationData);
+    getWeatherCondition(locationData);
+    showWeatherIcon(
+    locationData.current.weather_code,
+    locationData.current.is_day
+    );
+    updateDate(locationData);
+    retryAction = null;
+    }catch(error){
+     showError("Unable to fetch weather data. Please try again.",
+             "Weather Unavailable");
+     }
+    finally {
+        loadingEffect.classList.remove("active");
+        
+    }
+ }
+
 // 1. HELPER FUNCTIONS
 
 function updateDate(newData) {
@@ -61,11 +87,13 @@ function showError(message, title) {
 // 2. LOCATION FUNCTION
 
 function getUserLocation() {
+    locationBtn.disabled = true;
+    locationBtn.innerText = "Processing...";
+
     navigator.geolocation.getCurrentPosition(
         async (position) => {
             console.log("Success");
             loadingEffect.classList.add("active");
-            locationBtn.innerText = "Refresh Location";
 
             try {
                 // Reverse Geocoding
@@ -92,6 +120,7 @@ function getUserLocation() {
 
                     cityName.textContent = "Current Location";
                     cityLocation.textContent = "Current Location";
+                    
                 }
 
                 // Weather API
@@ -109,18 +138,23 @@ function getUserLocation() {
                         newData.current.weather_code,
                         newData.current.is_day
                     );
-
+                   retryAction = null;
                 } catch (error) {
                     console.log("Fetch error:", error.message);
                     showError(
                         "Unable to fetch weather data. Please try again.",
                         "Weather Unavailable"
                     );
+                    retryAction = () => retryLocationWeather(
+                        position.coords.latitude,
+                        position.coords.longitude
+                    );
                 }
 
             } finally {
                 loadingEffect.classList.remove("active");
                 locationBtn.disabled = false;
+                locationBtn.innerText="Refresh Location"
             }
         },
 
@@ -129,10 +163,10 @@ function getUserLocation() {
                 "Unable to detect your current location.",
                 "Location Unavailable"
             );
-
+            retryAction =  getUserLocation;
             locationBtn.disabled = false;
             locationBtn.innerText = originalText;
-
+            
             console.log(error.code);
             console.log(error.message);
         },
@@ -188,11 +222,9 @@ searchInput.addEventListener("input", (event) => {
                         forecastData.current.weather_code,
                         forecastData.current.is_day
                     );
-
-                    updateDate(forecastData);
-
-                    cityName.textContent = city.name;
-                    cityLocation.textContent = city.name;
+                    cityName.textContent = place.name;
+                    cityLocation.textContent = place.name;
+                    retryAction = null;
 
                 } catch (error) {
                     console.log("Weather Error:", error.message);
@@ -229,10 +261,7 @@ searchInput.addEventListener("input", (event) => {
 
 // 4. LOCATION BUTTON EVENTS
 
-myLocation.addEventListener("click", () => {
-    locationBtn.disabled = true;
-    locationBtn.innerText = "Processing...";
-
+myLocation.addEventListener("click", () => { 
     getUserLocation();
 });
 

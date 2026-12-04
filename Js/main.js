@@ -45,11 +45,13 @@ import {
  }
  async function retryLocationWeather(latitude, longitude) {
     loadingEffect.classList.add("active");
+     let weatherSuccess = false;
+     let locationSuccess = false;  
      try{
       const locationData= await getForecastData(
         latitude,
         longitude
-       );             
+       );           
     displayCurrentWeather(locationData);
     showForecast(locationData);
     getWeatherCondition(locationData);
@@ -58,14 +60,35 @@ import {
     locationData.current.is_day
     );
     updateDate(locationData);
-    retryAction = null;
-    }catch(error){
+    weatherSuccess = true;
+}
+ catch(error){
      showError("Unable to fetch weather data. Please try again.",
              "Weather Unavailable");
      }
+ try{
+     const userData = await getLocationName(latitude, longitude);  
+     const currentAddress = userData.address || {};
+                    const currLocationName =
+                        currentAddress.city ||
+                        currentAddress.town ||
+                        currentAddress.village ||
+                        currentAddress.county ||
+                        currentAddress.state ||
+                        "Current Location";
+
+                    cityName.textContent = currLocationName;
+                    cityLocation.textContent = currLocationName; 
+                    locationSuccess = true;               
+    }catch(error){
+    cityName.textContent = "Current Location";
+    cityLocation.textContent = "Current Location";
+    }
     finally {
         loadingEffect.classList.remove("active");
-        
+        if (weatherSuccess && locationSuccess) {
+        retryAction = null;
+       }
     }
  }
 
@@ -114,13 +137,12 @@ function getUserLocation() {
 
                     cityName.textContent = locationName;
                     cityLocation.textContent = locationName;
+                     
 
                 } catch (error) {
                     console.log("Location name error:", error.message);
-
                     cityName.textContent = "Current Location";
                     cityLocation.textContent = "Current Location";
-                    
                 }
 
                 // Weather API

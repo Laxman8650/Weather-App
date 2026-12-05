@@ -16,7 +16,7 @@ import {
 } from "./weather.js";
 
  let retryAction = null; 
- async function retryCityWeather(latitude, longitude, city) {
+ async function retryCityWeather(latitude, longitude, city, state) {
     loadingEffect.classList.add("active");
    try{
       const retryData= await getForecastData(
@@ -32,7 +32,7 @@ import {
     );
     updateDate(retryData);
     cityName.textContent = city;
-    cityLocation.textContent = city;
+    cityLocation.textContent =  state ? `${city}, ${state}` : city;
     retryAction = null;
     }catch(error){
      showError("Unable to fetch weather data. Please try again.",
@@ -78,7 +78,10 @@ import {
                         "Current Location";
 
                     cityName.textContent = currLocationName;
-                    cityLocation.textContent = currLocationName; 
+                    cityLocation.textContent = currentAddress.state &&
+                      currentAddress.state !== currLocationName
+                       ? `${currLocationName}, ${currentAddress.state}`
+                      : currLocationName;
                     locationSuccess = true;               
     }catch(error){
     cityName.textContent = "Current Location";
@@ -136,7 +139,10 @@ function getUserLocation() {
                         "Current Location";
 
                     cityName.textContent = locationName;
-                    cityLocation.textContent = locationName;
+                    cityLocation.textContent = address.state &&
+                   address.state !== locationName
+                     ? `${locationName}, ${address.state}`
+                       : locationName;
                      
 
                 } catch (error) {
@@ -250,7 +256,9 @@ searchInput.addEventListener("input", (event) => {
                     );
                     updateDate(forecastData);
                     cityName.textContent = place.name;
-                    cityLocation.textContent = place.name;
+                    cityLocation.textContent = place.admin1
+                    ? `${place.name}, ${place.admin1}`
+                    : place.name;
                     retryAction = null;
 
                 } catch (error) {
@@ -262,7 +270,8 @@ searchInput.addEventListener("input", (event) => {
                      retryAction = () => retryCityWeather(
                                    place.latitude,
                                    place.longitude,
-                                   place.name
+                                   place.name,
+                                   place.admin1
                     );
 
                 } finally {
@@ -313,7 +322,9 @@ searchInput.addEventListener("input", (event) => {
                     );
                     updateDate(forecastData);
                     cityName.textContent = place.name;
-                    cityLocation.textContent = place.name;
+                    cityLocation.textContent = place.admin1
+                      ? `${place.name}, ${place.admin1}`
+                    : place.name;
                     retryAction = null;
                 }catch(error){
                     showError(
@@ -323,7 +334,8 @@ searchInput.addEventListener("input", (event) => {
                     retryAction = () => retryCityWeather(
                     place.latitude,
                     place.longitude,
-                    place.name
+                    place.name,
+                    place.admin1
                 );
                 }
          finally{
@@ -346,7 +358,7 @@ searchInput.addEventListener("input", (event) => {
             } 
         }
 
-    }, 500);
+    }, 800);
 });
 
 
@@ -375,11 +387,11 @@ searchCloseBtn.addEventListener("click", () => {
     searchOverlay.classList.remove("active");
 });
 
-// searchOverlay.addEventListener("mouseover", (event) => {
-//     if (event.target === searchOverlay) {
-//         searchOverlay.classList.remove("active");
-//     }
-// });
+searchOverlay.addEventListener("click", (event) => {
+    if (event.target === searchOverlay) {
+        searchOverlay.classList.remove("active");
+    }
+});
 
 
 // 6. ERROR MODAL EVENTS

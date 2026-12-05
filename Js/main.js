@@ -15,34 +15,38 @@ import {
     showWeatherIcon, showForecast, showsearchResult
 } from "./weather.js";
 
- let retryAction = null; 
- async function retryCityWeather(latitude, longitude, city, state) {
+async function  handleCitySelection(place) {
+     searchOverlay.classList.remove("active");
     loadingEffect.classList.add("active");
-   try{
-      const retryData= await getForecastData(
-        latitude,
-        longitude
-       );             
-    displayCurrentWeather(retryData);
-    showForecast(retryData);
-    getWeatherCondition(retryData);
-    showWeatherIcon(
-    retryData.current.weather_code,
-    retryData.current.is_day
-    );
-    updateDate(retryData);
-    cityName.textContent = city;
-    cityLocation.textContent =  state ? `${city}, ${state}` : city;
-    retryAction = null;
-    }catch(error){
-     showError("Unable to fetch weather data. Please try again.",
-             "Weather Unavailable");
-     }
-    finally {
-        loadingEffect.classList.remove("active");
-        
-    }
- }
+    try{
+        const forecastdata = await getForecastData(place.latitude, place.longitude);
+                    displayCurrentWeather(forecastdata);
+                    showForecast(forecastdata);
+                    getWeatherCondition(forecastdata);
+                    showWeatherIcon(
+                        forecastdata.current.weather_code,
+                        forecastdata.current.is_day
+                    );
+                    updateDate(forecastdata);
+                    cityName.textContent = place.name;
+                    cityLocation.textContent = place.admin1
+                    ? `${place.name}, ${place.admin1}`
+                    : place.name;
+                    retryAction = null;
+}catch(error){
+             showError(
+                "Unable to fetch weather data. Please try again.",
+                        "Weather Unavailable"
+            );
+            
+                    retryAction = () => handleCitySelection(place);
+}finally{
+    loadingEffect.classList.remove("active");
+    searchInput.value = "";
+    searchResult.innerHTML = "";
+}
+}
+ let retryAction = null; 
  async function retryLocationWeather(latitude, longitude) {
     loadingEffect.classList.add("active");
      let weatherSuccess = false;
@@ -237,48 +241,8 @@ searchInput.addEventListener("input", (event) => {
                 return;
             }
             searchOverlay.classList.add("active");
-            showsearchResult(data.results, async (place) => {
-                loadingEffect.classList.add("active");
-                searchOverlay.classList.remove("active");
-
-                try {
-                    const forecastData = await getForecastData(
-                        place.latitude,
-                        place.longitude
-                    );
-
-                    displayCurrentWeather(forecastData);
-                    showForecast(forecastData);
-                    getWeatherCondition(forecastData);
-                    showWeatherIcon(
-                        forecastData.current.weather_code,
-                        forecastData.current.is_day
-                    );
-                    updateDate(forecastData);
-                    cityName.textContent = place.name;
-                    cityLocation.textContent = place.admin1
-                    ? `${place.name}, ${place.admin1}`
-                    : place.name;
-                    retryAction = null;
-
-                } catch (error) {
-                    console.log("Weather Error:", error.message);
-                    showError(
-                        "Unable to fetch weather data. Please try again.",
-                        "Weather Unavailable"
-                    );
-                     retryAction = () => retryCityWeather(
-                                   place.latitude,
-                                   place.longitude,
-                                   place.name,
-                                   place.admin1
-                    );
-
-                } finally {
-                    loadingEffect.classList.remove("active");
-                    searchInput.value = "";
-                    searchResult.innerHTML = "";
-                }
+            showsearchResult(data.results, (place) => {
+             handleCitySelection(place);
             });
 
         } catch (error) {
@@ -293,8 +257,6 @@ searchInput.addEventListener("input", (event) => {
             try{    
             loadingEffect.classList.add("active");
             const data = await getWeatherData(city);
-            console.log("Retry API Data:", data);
-            console.log("City Results:", data.results);
             if (!data.results || data.results.length === 0) {
                 searchResult.innerHTML = "City Not Found";
                 searchOverlay.classList.add("active");
@@ -304,45 +266,8 @@ searchInput.addEventListener("input", (event) => {
             searchInput.value = city;
             retryAction = null;
             searchOverlay.classList.add("active");
-             showsearchResult(data.results, async (place) => {
-                loadingEffect.classList.add("active");
-                searchOverlay.classList.remove("active");
-                
-                try{
-                 const forecastData = await getForecastData(
-                        place.latitude,
-                        place.longitude
-                    );
-                    displayCurrentWeather(forecastData);
-                    showForecast(forecastData);
-                    getWeatherCondition(forecastData);
-                    showWeatherIcon(
-                        forecastData.current.weather_code,
-                        forecastData.current.is_day
-                    );
-                    updateDate(forecastData);
-                    cityName.textContent = place.name;
-                    cityLocation.textContent = place.admin1
-                      ? `${place.name}, ${place.admin1}`
-                    : place.name;
-                    retryAction = null;
-                }catch(error){
-                    showError(
-                        "Unable to fetch weather data. Please try again.",
-                        "Weather Unavailable"
-                    );
-                    retryAction = () => retryCityWeather(
-                    place.latitude,
-                    place.longitude,
-                    place.name,
-                    place.admin1
-                );
-                }
-         finally{
-            loadingEffect.classList.remove("active");
-            searchInput.value = "";
-            searchResult.innerHTML = "";
-        }
+             showsearchResult(data.results, (place) => {
+               handleCitySelection(place);
      });
      console.log("Search Overlay:", searchOverlay.className);
                  console.log("Search Results HTML:", searchResult.innerHTML);

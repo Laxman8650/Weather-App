@@ -219,14 +219,18 @@ searchInput.addEventListener("input", (event) => {
 
         city = city.toLowerCase();
         city = city.charAt(0).toUpperCase() + city.slice(1);
-
+       if (city.length < 3) {
+       searchResult.innerHTML = "";
+        return;
+}
         try {
             const data = await getWeatherData(city);
             if (!data.results || data.results.length === 0) {
                 searchResult.innerHTML = "City Not Found";
+                searchOverlay.classList.add("active");
                 return;
             }
-
+            searchOverlay.classList.add("active");
             showsearchResult(data.results, async (place) => {
                 loadingEffect.classList.add("active");
                 searchOverlay.classList.remove("active");
@@ -244,6 +248,7 @@ searchInput.addEventListener("input", (event) => {
                         forecastData.current.weather_code,
                         forecastData.current.is_day
                     );
+                    updateDate(forecastData);
                     cityName.textContent = place.name;
                     cityLocation.textContent = place.name;
                     retryAction = null;
@@ -275,6 +280,70 @@ searchInput.addEventListener("input", (event) => {
                 "This Search is not available",
                 "Search Unavailable"
             );
+            retryAction = async ()=>{
+            try{    
+            loadingEffect.classList.add("active");
+            const data = await getWeatherData(city);
+            console.log("Retry API Data:", data);
+            console.log("City Results:", data.results);
+            if (!data.results || data.results.length === 0) {
+                searchResult.innerHTML = "City Not Found";
+                searchOverlay.classList.add("active");
+                retryAction = null;
+                return;
+            }
+            searchInput.value = city;
+            retryAction = null;
+            searchOverlay.classList.add("active");
+             showsearchResult(data.results, async (place) => {
+                loadingEffect.classList.add("active");
+                searchOverlay.classList.remove("active");
+                
+                try{
+                 const forecastData = await getForecastData(
+                        place.latitude,
+                        place.longitude
+                    );
+                    displayCurrentWeather(forecastData);
+                    showForecast(forecastData);
+                    getWeatherCondition(forecastData);
+                    showWeatherIcon(
+                        forecastData.current.weather_code,
+                        forecastData.current.is_day
+                    );
+                    updateDate(forecastData);
+                    cityName.textContent = place.name;
+                    cityLocation.textContent = place.name;
+                    retryAction = null;
+                }catch(error){
+                    showError(
+                        "Unable to fetch weather data. Please try again.",
+                        "Weather Unavailable"
+                    );
+                    retryAction = () => retryCityWeather(
+                    place.latitude,
+                    place.longitude,
+                    place.name
+                );
+                }
+         finally{
+            loadingEffect.classList.remove("active");
+            searchInput.value = "";
+            searchResult.innerHTML = "";
+        }
+     });
+     console.log("Search Overlay:", searchOverlay.className);
+                 console.log("Search Results HTML:", searchResult.innerHTML);
+        }catch(error){
+             showError(
+                "This Search is not available",
+                "Search Unavailable"
+            );
+   
+        }finally{
+            loadingEffect.classList.remove("active")
+        }
+            } 
         }
 
     }, 500);
@@ -306,11 +375,11 @@ searchCloseBtn.addEventListener("click", () => {
     searchOverlay.classList.remove("active");
 });
 
-searchOverlay.addEventListener("mouseover", (event) => {
-    if (event.target === searchOverlay) {
-        searchOverlay.classList.remove("active");
-    }
-});
+// searchOverlay.addEventListener("mouseover", (event) => {
+//     if (event.target === searchOverlay) {
+//         searchOverlay.classList.remove("active");
+//     }
+// });
 
 
 // 6. ERROR MODAL EVENTS

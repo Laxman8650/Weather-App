@@ -15,9 +15,10 @@ import {
     showWeatherIcon, showForecast, showsearchResult
 } from "./weather.js";
 
+let retryAction = null; 
 async function  handleCitySelection(place) {
      searchOverlay.classList.remove("active");
-    loadingEffect.classList.add("active");
+     loadingEffect.classList.add("active");
     try{
         const forecastdata = await getForecastData(place.latitude, place.longitude);
                     displayCurrentWeather(forecastdata);
@@ -33,7 +34,7 @@ async function  handleCitySelection(place) {
                     ? `${place.name}, ${place.admin1}`
                     : place.name;
                     retryAction = null;
-}catch(error){
+    }catch(error){
              showError(
                 "Unable to fetch weather data. Please try again.",
                         "Weather Unavailable"
@@ -46,12 +47,11 @@ async function  handleCitySelection(place) {
     searchResult.innerHTML = "";
 }
 }
- let retryAction = null; 
- async function retryLocationWeather(latitude, longitude) {
+ 
+async function loadLocationWeather(latitude, longitude){
+    try{
     loadingEffect.classList.add("active");
-     let weatherSuccess = false;
-     let locationSuccess = false;  
-     try{
+    try{
       const locationData= await getForecastData(
         latitude,
         longitude
@@ -64,13 +64,14 @@ async function  handleCitySelection(place) {
     locationData.current.is_day
     );
     updateDate(locationData);
-    weatherSuccess = true;
+    retryAction = null;
 }
  catch(error){
      showError("Unable to fetch weather data. Please try again.",
              "Weather Unavailable");
+              retryAction = () => loadLocationWeather(latitude, longitude);
      }
- try{
+     try{
      const userData = await getLocationName(latitude, longitude);  
      const currentAddress = userData.address || {};
                     const currLocationName =
@@ -85,19 +86,18 @@ async function  handleCitySelection(place) {
                     cityLocation.textContent = currentAddress.state &&
                       currentAddress.state !== currLocationName
                        ? `${currLocationName}, ${currentAddress.state}`
-                      : currLocationName;
-                    locationSuccess = true;               
+                      : currLocationName;         
     }catch(error){
     cityName.textContent = "Current Location";
     cityLocation.textContent = "Current Location";
     }
+}
     finally {
         loadingEffect.classList.remove("active");
-        if (weatherSuccess && locationSuccess) {
-        retryAction = null;
-       }
     }
- }
+
+}
+ 
 
 // 1. HELPER FUNCTIONS
 
@@ -123,74 +123,24 @@ function getUserLocation() {
     navigator.geolocation.getCurrentPosition(
         async (position) => {
             console.log("Success");
-            loadingEffect.classList.add("active");
 
             try {
                 // Reverse Geocoding
-                try {
-                    const userData = await getLocationName(
-                        position.coords.latitude,
-                        position.coords.longitude
-                    );
-
-                    const address = userData.address || {};
-                    const locationName =
-                        address.city ||
-                        address.town ||
-                        address.village ||
-                        address.county ||
-                        address.state ||
-                        "Current Location";
-
-                    cityName.textContent = locationName;
-                    cityLocation.textContent = address.state &&
-                   address.state !== locationName
-                     ? `${locationName}, ${address.state}`
-                       : locationName;
-                     
-
-                } catch (error) {
-                    console.log("Location name error:", error.message);
-                    cityName.textContent = "Current Location";
-                    cityLocation.textContent = "Current Location";
-                }
-
                 // Weather API
-                try {
-                    const newData = await getForecastData(
-                        position.coords.latitude,
-                        position.coords.longitude
-                    );
-
-                    updateDate(newData);
-                    displayCurrentWeather(newData);
-                    showForecast(newData);
-                    getWeatherCondition(newData);
-                    showWeatherIcon(
-                        newData.current.weather_code,
-                        newData.current.is_day
-                    );
-                   retryAction = null;
-                } catch (error) {
-                    console.log("Fetch error:", error.message);
-                    showError(
-                        "Unable to fetch weather data. Please try again.",
-                        "Weather Unavailable"
-                    );
-                    retryAction = () => retryLocationWeather(
-                        position.coords.latitude,
-                        position.coords.longitude
-                    );
-                }
+                await loadLocationWeather(
+                position.coords.latitude,
+                position.coords.longitude
+                   );   
 
             } finally {
-                loadingEffect.classList.remove("active");
                 locationBtn.disabled = false;
                 locationBtn.innerText="Refresh Location"
             }
         },
 
         (error) => {
+            console.log(error.code);
+            console.log(error.message);
             showError(
                 "Unable to detect your current location.",
                 "Location Unavailable"
@@ -199,8 +149,6 @@ function getUserLocation() {
             locationBtn.disabled = false;
             locationBtn.innerText = originalText;
             
-            console.log(error.code);
-            console.log(error.message);
         },
 
         {
@@ -219,7 +167,7 @@ let timerId = null;
 searchInput.addEventListener("input", (event) => {
 
     let city = event.target.value.trim();
-
+    retryAction = null;
     clearTimeout(timerId);
     timerId = setTimeout(async () => {
         if (city === "") {
@@ -266,11 +214,10 @@ searchInput.addEventListener("input", (event) => {
             searchInput.value = city;
             retryAction = null;
             searchOverlay.classList.add("active");
-             showsearchResult(data.results, (place) => {
-               handleCitySelection(place);
+            showsearchResult(data.results, (place) => {
+            handleCitySelection(place);
      });
-     console.log("Search Overlay:", searchOverlay.className);
-                 console.log("Search Results HTML:", searchResult.innerHTML);
+     
         }catch(error){
              showError(
                 "This Search is not available",

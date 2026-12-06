@@ -2,7 +2,7 @@
 import {
     searchInput, searchCloseBtn, openSearchBtn, searchOverlay,
     cityLocation, cityName, searchResult, loadingEffect,
-    todayDate, myLocation, closeBtn, errorModal, tryAgain,
+    todayDate, closeBtn, errorModal, tryAgain,
     errorMsg, errorTitle, locationBtn
 } from "./dom.js";
 
@@ -236,7 +236,7 @@ searchInput.addEventListener("input", (event) => {
 
 // 4. LOCATION BUTTON EVENTS
 
-myLocation.addEventListener("click", () => { 
+locationBtn.addEventListener("click", () => { 
     getUserLocation();
 });
 

@@ -15,6 +15,8 @@ import {
     showWeatherIcon, showForecast, showsearchResult
 } from "./weather.js";
 
+import "./theme.js";
+
 let retryAction = null; 
 async function  handleCitySelection(place) {
      searchOverlay.classList.remove("active");

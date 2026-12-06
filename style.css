@@ -4,20 +4,28 @@
     box-sizing: border-box;
 }
 
-:root{
-    --color-background:#F8F7F2;
-    --color-sage:#A7B89F;
-    --color-primary:#2F3E2F;
-    --color-text:#1A1F1B;
+:root {
+    /* Light Theme */
+    --color-background: #F8F7F2;
+    --color-sage: #A7B89F;
+    --color-primary: #2F3E2F;
+    --color-text: #1A1F1B;
     --color-muted: #647C77;
 }
-body.dark-theme{
-     --color-background:#071629;
-    --color-sage:#102B4C;
-    --color-primary:#29466A;
-    --color-text:#F6C945;
-    --color-muted: #A7B89F;
+
+body.dark-theme {
+    /* Dark Theme */
+    --color-background: #17191D;
+    --color-sage: #2EFF2E;
+    --color-primary: #292B30;
+    --color-text: #F4F1E8;
+    --color-muted: #AAA9A5;
+
+    /* Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.15);
 }
+
 body{
     min-height: 100vh;
     background-color: var( --color-background);
@@ -334,11 +342,11 @@ text-shadow:
 
 .search-overlay-content {
     width: 100%;
-    min-height: 50vh;
+    min-height: 80vh;
+    overflow-y: auto;
     padding: 2rem 8%;
     background: rgba(255, 255, 255, 0.95);
     border-radius: 0 0 10px 10px;
-
     transform: translateY(-100%);
     transition: transform 0.4s ease;
 }
@@ -381,6 +389,8 @@ text-shadow:
     flex-direction: column;
     width: 100%;
     max-width: 1000px;
+    max-height: 55vh;
+    overflow-y: auto;
     margin: 1.5rem auto 0;
     gap: 0.3rem;
 }

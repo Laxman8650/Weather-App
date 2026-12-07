@@ -7,6 +7,7 @@ export const todayDate= document.querySelector("#date");
 export const cityLocation = document.querySelector("#city-location");
 export const cityName = document.querySelector("#city-name");
 export const currentWeatherIcon = document.querySelector("#current-weather-icon");
+export const currentWeather = document.querySelector(".current-weather");
 export const weatherCondition = document.querySelector("#weather-condition");
 export const tempNumber = document.querySelector(".temp-number");
 export const feelsLike = document.querySelector("#feels-like");

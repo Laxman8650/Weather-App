@@ -30,6 +30,7 @@ async function  handleCitySelection(place) {
                         forecastdata.current.weather_code,
                         forecastdata.current.is_day
                     );
+                 
                     updateDate(forecastdata);
                     cityName.textContent = place.name;
                     cityLocation.textContent = place.admin1

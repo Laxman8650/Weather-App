@@ -11,6 +11,9 @@
     --color-primary: #2F3E2F;
     --color-text: #1A1F1B;
     --color-muted: #647C77;
+    --glass-bg: rgba(255, 255, 255, 0.65);
+   --glass-border: rgba(255, 255, 255, 0.8);
+   --glass-shadow: rgba(47, 62, 47, 0.08);
 }
 
 body.dark-theme {
@@ -24,6 +27,7 @@ body.dark-theme {
     /* Glassmorphism */
     --glass-bg: rgba(255, 255, 255, 0.08);
     --glass-border: rgba(255, 255, 255, 0.15);
+    --glass-shadow: rgba(0, 0, 0, 0.25);
 }
 
 body{
@@ -78,7 +82,6 @@ body{
 
 
 .current-date{
-   
     font-weight: 500;
     color:var(--color-muted);
 }
@@ -410,10 +413,46 @@ text-shadow:
 /* Current Weather */
 .current-weather{
     margin-top:1rem;
-    border: 1px solid black;
+    border: 1px solid var(--glass-border);
     padding:2rem 0 2rem 0 ;
-    
+    box-shadow: 0 8px 24px var(--glass-shadow); 
+    border-radius: 16px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
+.current-weather.sunny {
+    background-image: url("./assets/images/sunny.jpg");
+}
+.current-weather.partly-cloud {
+    background-image: url("./assets/images/partly-cloud.jpg");
+}
+
+.current-weather.cloudy {
+    background-image: url("./assets/images/cloudy.jpg");
+}
+.current-weather.night {
+    background-image: url("./assets/images/night.jpg");
+}
+
+.current-weather.rainy-day {
+    background-image: url("./assets/images/rainy-day.jpg");
+}
+.current-weather.rainy-night {
+    background-image: url("./assets/images/rainy-night.avif");
+}
+
+.current-weather.foggy {
+    background-image: url("./assets/images/foggy.jpg");
+}
+
+.current-weather.thunderstorm {
+    background-image: url("./assets/images/thunderstorm.jpg");
+}
+.current-weather.snow {
+    background-image: url("./assets/images/snow.jpg");
+}
+
 .current-weather-content{
  display: flex;
  align-items: center;

@@ -3,7 +3,7 @@ import {
     searchInput, searchCloseBtn, openSearchBtn, searchOverlay,
     cityLocation, cityName, searchResult, loadingEffect,
     todayDate, closeBtn, errorModal, tryAgain,
-    errorMsg, errorTitle, locationBtn
+    errorMsg, errorTitle, locationBtn, tempInfo
 } from "./dom.js";
 
 import {
@@ -21,6 +21,7 @@ let retryAction = null;
 async function  handleCitySelection(place) {
      searchOverlay.classList.remove("active");
      loadingEffect.classList.add("active");
+     tempInfo.classList.remove("show-divider");
     try{
         const forecastdata = await getForecastData(place.latitude, place.longitude);
                     displayCurrentWeather(forecastdata);
@@ -54,6 +55,7 @@ async function  handleCitySelection(place) {
 async function loadLocationWeather(latitude, longitude){
     try{
     loadingEffect.classList.add("active");
+    tempInfo.classList.remove("show-divider");
     try{
       const locationData= await getForecastData(
         latitude,

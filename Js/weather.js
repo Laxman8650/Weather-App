@@ -1,4 +1,5 @@
-import { feelsLike, highTemp, lowTemp, tempNumber, weatherCondition, currentWeatherIcon, humidity, windSpeed, uvIndex, pressure, cityName, forecastDays, searchResult, currentWeather} from "./dom.js";
+import { feelsLike, highTemp, lowTemp, tempNumber, weatherCondition, currentWeatherIcon, humidity, windSpeed, uvIndex, pressure, cityName, forecastDays, searchResult, currentWeather, tempInfo} from "./dom.js";
+
 
  export function displayCurrentWeather(forecastData){
     tempNumber.textContent = forecastData.current.temperature_2m;
@@ -9,11 +10,13 @@ import { feelsLike, highTemp, lowTemp, tempNumber, weatherCondition, currentWeat
     windSpeed.textContent= `${forecastData.current.wind_speed_10m} km/h`;
     uvIndex.textContent= forecastData.daily.uv_index_max[0];
     pressure.textContent= forecastData.current.surface_pressure;
-       updateWeatherBackground(
+    updateWeatherBackground(
                         forecastData.current.weather_code,
                         forecastData.current.is_day
                     );
-}
+    tempInfo.classList.add("show-divider");                
+};
+
 
 function getWeatherCode(code){
     if(code === 0){
@@ -182,7 +185,7 @@ export function updateWeatherBackground(code, is_day){
     currentWeather.classList.add("partly-cloud");
   }
     else if(code === 3){
-      currentWeather.classList.add("cloudy");
+    currentWeather.classList.add("cloudy");
     }
     else if((code === 61 || code === 63 || code === 65) && is_day === 0) {
         currentWeather.classList.add("rainy-night");

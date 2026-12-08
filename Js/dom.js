@@ -9,6 +9,7 @@ export const cityName = document.querySelector("#city-name");
 export const currentWeatherIcon = document.querySelector("#current-weather-icon");
 export const currentWeather = document.querySelector(".current-weather");
 export const weatherCondition = document.querySelector("#weather-condition");
+export const tempInfo= document.querySelector(".temp-info");
 export const tempNumber = document.querySelector(".temp-number");
 export const feelsLike = document.querySelector("#feels-like");
 export const highTemp = document.querySelector("#high-temp");

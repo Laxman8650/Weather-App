@@ -12,7 +12,7 @@ import {
 
 import {
     displayCurrentWeather, getWeatherCondition,
-    showWeatherIcon, showForecast, showsearchResult
+    showWeatherIcon, showForecast, showsearchResult, animateWeatherText, animateCard
 } from "./weather.js";
 
 import "./theme.js";
@@ -25,14 +25,15 @@ async function  handleCitySelection(place) {
     try{
         const forecastdata = await getForecastData(place.latitude, place.longitude);
                     displayCurrentWeather(forecastdata);
+                    animateCard();
+                    animateWeatherText();
                     showForecast(forecastdata);
                     getWeatherCondition(forecastdata);
+                    updateDate(forecastdata);
                     showWeatherIcon(
                         forecastdata.current.weather_code,
                         forecastdata.current.is_day
                     );
-                 
-                    updateDate(forecastdata);
                     cityName.textContent = place.name;
                     cityLocation.textContent = place.admin1
                     ? `${place.name}, ${place.admin1}`
@@ -62,13 +63,15 @@ async function loadLocationWeather(latitude, longitude){
         longitude
        );           
     displayCurrentWeather(locationData);
+    animateCard();
+    animateWeatherText();
     showForecast(locationData);
     getWeatherCondition(locationData);
+     updateDate(locationData);
     showWeatherIcon(
     locationData.current.weather_code,
     locationData.current.is_day
     );
-    updateDate(locationData);
     retryAction = null;
 }
  catch(error){
@@ -76,6 +79,7 @@ async function loadLocationWeather(latitude, longitude){
              "Weather Unavailable");
               retryAction = () => loadLocationWeather(latitude, longitude);
      }
+     loadingEffect.classList.remove("active");
      try{
      const userData = await getLocationName(latitude, longitude);  
      const currentAddress = userData.address || {};

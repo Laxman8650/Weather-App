@@ -1,4 +1,4 @@
-import { feelsLike, highTemp, lowTemp, tempNumber, weatherCondition, currentWeatherIcon, humidity, windSpeed, uvIndex, pressure, cityName, forecastDays, searchResult, currentWeather, tempInfo} from "./dom.js";
+import { feelsLike, highTemp, lowTemp, tempNumber, weatherCondition, currentWeatherIcon, humidity, windSpeed, uvIndex, pressure, cityName, forecastDays, searchResult, currentWeather, tempInfo, weatherInfo, cardAnimate} from "./dom.js";
 
 
  export function displayCurrentWeather(forecastData){
@@ -208,4 +208,20 @@ export function updateWeatherBackground(code, is_day){
    else {
      currentWeather.classList.add("partly-cloud");
 }
+}
+
+export function animateWeatherText(){
+    weatherInfo.classList.remove("show-text");
+    void weatherInfo.offsetWidth;
+    weatherInfo.classList.add("show-text");
+}
+export function animateCard(){
+    cardAnimate.forEach(card => {
+        card.classList.remove("animate-card");
+    });
+    void cardAnimate[0].offsetWidth;
+
+    cardAnimate.forEach(card =>{
+    card.classList.add("animate-card")
+    })
 }

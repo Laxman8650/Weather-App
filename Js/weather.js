@@ -225,3 +225,13 @@ export function animateCard(){
     card.classList.add("animate-card")
     })
 }
+export function animateForecast(){
+    forecastDays.forEach(card => {
+        card.classList.remove("animate-forecast");
+    });
+    void forecastDays[0].offsetWidth;
+
+    forecastDays.forEach(card =>{
+    card.classList.add("animate-forecast")
+    })
+}

@@ -12,7 +12,7 @@ import {
 
 import {
     displayCurrentWeather, getWeatherCondition,
-    showWeatherIcon, showForecast, showsearchResult, animateWeatherText, animateCard
+    showWeatherIcon, showForecast, showsearchResult, animateWeatherText, animateCard, animateForecast
 } from "./weather.js";
 
 import "./theme.js";
@@ -28,6 +28,7 @@ async function  handleCitySelection(place) {
                     animateCard();
                     animateWeatherText();
                     showForecast(forecastdata);
+                    animateForecast();
                     getWeatherCondition(forecastdata);
                     updateDate(forecastdata);
                     showWeatherIcon(
@@ -66,6 +67,7 @@ async function loadLocationWeather(latitude, longitude){
     animateCard();
     animateWeatherText();
     showForecast(locationData);
+    animateForecast();
     getWeatherCondition(locationData);
      updateDate(locationData);
     showWeatherIcon(

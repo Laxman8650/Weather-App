@@ -6,9 +6,9 @@ import { feelsLike, highTemp, lowTemp, tempNumber, weatherCondition, currentWeat
     feelsLike.textContent = forecastData.current.apparent_temperature;
     highTemp.textContent= forecastData.daily.temperature_2m_max[0];
     lowTemp.textContent=forecastData.daily.temperature_2m_min[0];
-    humidity.textContent= forecastData.current.relative_humidity_2m;
+    humidity.textContent= `${forecastData.current.relative_humidity_2m} %`;
     windSpeed.textContent= `${forecastData.current.wind_speed_10m} km/h`;
-    uvIndex.textContent= forecastData.daily.uv_index_max[0];
+    uvIndex.textContent= `${forecastData.daily.uv_index_max[0]} hpa`;
     pressure.textContent= forecastData.current.surface_pressure;
     updateWeatherBackground(
                         forecastData.current.weather_code,

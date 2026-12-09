@@ -15,7 +15,10 @@ import {
     showWeatherIcon, showForecast, showsearchResult, animateWeatherText, animateCard, animateForecast
 } from "./weather.js";
 
+
 import "./theme.js";
+
+import "./effects.js";
 
 let retryAction = null; 
 async function  handleCitySelection(place) {

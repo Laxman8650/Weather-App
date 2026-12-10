@@ -131,17 +131,24 @@ body {
     background:
         linear-gradient(135deg, var(--tint), transparent 65%),
         linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
-
     backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
-
+    -webkit-backdrop-filter: blur(22px) saturate(100%);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-top-color: rgba(255, 255, 255, 0.4);
     border-left-color: rgba(255, 255, 255, 0.4);
-
     box-shadow:
         0 10px 30px rgba(0, 0, 0, 0.3),
         inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.logo-text{
+    text-align: center;
+    font-weight: 200;
+    font-size: 1.3rem;
+    color: var(--color-muted);  
+}
+.logo-text::first-letter{
+    font-weight: 200;
+    font-size: 1.6rem; 
 }
 
 /* Small inner surfaces */
@@ -283,15 +290,36 @@ body {
 
 /* Dynamic weather photo (JS adds the class to .current-weather) */
 
-.current-weather.sunny        { background-image: url("./assets/images/sunny.jpg"); }
-.current-weather.partly-cloud { background-image: url("./assets/images/partly-cloud.jpg"); }
-.current-weather.cloudy       { background-image: url("./assets/images/cloudy.jpg"); }
-.current-weather.night        { background-image: url("./assets/images/partly-cloud.jpg"); }
-.current-weather.rainy-day    { background-image: url("./assets/images/rainy-day.jpg"); }
-.current-weather.rainy-night  { background-image: url("./assets/images/rainy-night.avif"); }
-.current-weather.foggy        { background-image: url("./assets/images/foggy.jpg"); }
-.current-weather.thunderstorm { background-image: url("./assets/images/thunderstorm.jpg"); }
-.current-weather.snow         { background-image: url("./assets/images/snow.jpg"); }
+.current-weather.sunny {
+     background-image: url("./assets/images/sunny.jpg"); 
+    }
+.current-weather.partly-cloud {
+     background-image: url("./assets/images/partly-cloud.jpg");
+     }
+.current-weather.cloudy {
+     background-image: url("./assets/images/cloudy.jpg"); 
+    }
+.current-weather.night {
+     background-image: url("./assets/images/night.jpg"); 
+    }
+.current-weather.drizzle{
+     background-image: url("./assets/images/drizzle.jpg");
+     }
+.current-weather.rainy-night{
+     background-image: url("./assets/images/rainy-night.avif"); 
+    }
+.current-weather.rainy{
+     background-image: url("./assets/images/rainy.png"); 
+    }
+.current-weather.foggy{
+     background-image: url("./assets/images/foggy.jpg");
+     }
+.current-weather.thunderstorm{
+     background-image: url("./assets/images/thunderstorm.jpg");
+     }
+.current-weather.snow{
+     background-image: url("./assets/images/snow.png"); 
+    }
 
 
 /* =========================================
@@ -660,8 +688,9 @@ body {
     align-items: center;
     gap: 0.9rem;
     padding: 0.7rem 0.9rem;
-    border-radius: 16px;
+    border-radius: 999px;
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    
 }
 
 .detail-item:hover {
@@ -938,12 +967,106 @@ body {
 }
 
 /* decorative wave behind the middle of each column */
-.forecast-list::before {
+.forecast-chart {
+    position: relative;
+    --wave-top: 125px;   /* wave kitni neeche se shuru ho */
+    --wave-h: 70px;      /* wave ki height (wave.js ka H) */
+}
+
+.forecast-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));  /* barabar columns */
+}
+
+.forecast-wave {
+    position: absolute;
+    left: 0;
+    top: var(--wave-top);
+    width: 100%;
+    height: var(--wave-h);
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* patli wave, kinaron par fade */
+.forecast-wave path {
+    fill: none;
+    stroke: url(#waveFade);
+    stroke-width: 1.2;                 /* patla: 2 se 1.2 */
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.45));
+}
+
+/* --on: 1 = active din (aaj ya jis par cursor ho), 0 = baaki */
+.forecast-day { --on: 0; }
+.forecast-day:first-child,
+.forecast-day:hover { --on: 1; }
+.forecast-list:hover .forecast-day:first-child:not(:hover) { --on: 0; }
+
+.wave-dot {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--wave-top) + var(--dot-y, 35px));
+
+    width:  calc(6px + 4px * var(--on));
+    height: calc(6px + 4px * var(--on));
+    margin: calc(-3px - 2px * var(--on)) 0 0 calc(-3px - 2px * var(--on));
+
+    border-radius: 50%;
+    background: rgba(255, 255, 255, calc(0.8 + 0.2 * var(--on)));
+    box-shadow:
+        0 0 calc(10px * var(--on)) calc(2px * var(--on)) #fff,
+        0 0 calc(24px * var(--on)) calc(8px * var(--on)) var(--accent-glow);
+
+    opacity: 0;
+    transition: width 0.25s, height 0.25s, margin 0.25s, box-shadow 0.25s;
+}
+
+.forecast-chart.has-data .wave-dot { opacity: 1; }
+
+/* star jaisi chamak: patli "+" cross */
+.wave-dot::before {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: -24px;
     pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 70' preserveAspectRatio='none'%3E%3Cpath d='M0 52C50 64 90 64 140 50S210 6 260 18S340 58 400 46S470 40 500 34' fill='none' stroke='white' stroke-opacity='.85' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center 66% / 100% 70px no-repeat;
+    background:
+        linear-gradient(to right,  transparent, #fff, transparent) center / 100% 1px no-repeat,
+        linear-gradient(to bottom, transparent, #fff, transparent) center / 1px 100% no-repeat;
+    opacity: var(--on);
+    transition: opacity 0.25s;
+}
+
+/* patli tooti hui vertical line */
+.wave-dot::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1px;
+    height: 110px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.75) 0 4px,
+        transparent 4px 8px
+    );
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+
+    opacity: var(--on);
+    transition: opacity 0.25s;
+}
+
+/* active din ka temperature bhi white */
+.forecast-day:hover .max-temp {
+    color: #fff;
+    font-weight: 400;
+}
+.forecast-list:hover .forecast-day:first-child:not(:hover) .max-temp {
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 300;
 }
 
 .forecast-day {
@@ -1223,11 +1346,14 @@ body.dark-theme .overlay-search-input::placeholder {
     }
 
     .forecast-list {
-        grid-template-columns: none;
-        grid-auto-flow: column;
-        grid-auto-columns: minmax(120px, 1fr);
-        overflow-x: auto;
-    }
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.forecast-icon { width: 36px; height: 36px; }
+.forecast-condition,
+.min-temp { display: none; }
+.forecast-temp { font-size: 0; }          /* "/" bhi chhup jaye */
+.max-temp { font-size: 1.1rem; }
 
     .footer {
         flex-direction: column;

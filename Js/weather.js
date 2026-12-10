@@ -1,5 +1,5 @@
 import { feelsLike, highTemp, lowTemp, tempNumber, weatherCondition, currentWeatherIcon, humidity, windSpeed, uvIndex, pressure, cityName, forecastDays, searchResult, currentWeather, tempInfo, weatherInfo, cardAnimate} from "./dom.js";
-
+import { drawForecastWave } from "./wave.js";
 
  export function displayCurrentWeather(forecastData){
     tempNumber.textContent = forecastData.current.temperature_2m;
@@ -119,6 +119,9 @@ export function showForecast(forecastData){
          weatherCodes.textContent = conditionName;
          forecastIcon.src = getForecastIcon(weatherCode);
     }
+    drawForecastWave(
+  forecastData.daily.temperature_2m_max.slice(0, forecastDays.length)
+);
 }
 
 export function getForecastIcon(code){
@@ -173,7 +176,7 @@ export function showsearchResult(locations, onSelect){
 
 
 export function updateWeatherBackground(code, is_day){
-    currentWeather.classList.remove("night", "sunny", "partly-cloud", "cloudy", "rainy-night", "rainy-day", "foggy", "snow", "thunderstorm");
+    currentWeather.classList.remove("night", "sunny", "partly-cloud", "cloudy", "rainy-night", "rainy", "foggy", "drizzle", "snow", "thunderstorm");
    if((code === 0 || code === 1) && is_day === 0)
      {
      currentWeather.classList.add("night");
@@ -191,13 +194,13 @@ export function updateWeatherBackground(code, is_day){
         currentWeather.classList.add("rainy-night");
     }
      else if((code === 61 || code === 63 || code === 65) && is_day === 1) {
-        currentWeather.classList.add("rainy-day");
+        currentWeather.classList.add("rainy");
     }
     else if(code === 45 || code === 48 ) {
          currentWeather.classList.add("foggy");
     }
     else if(code === 51 || code === 53 || code === 55) {
-        currentWeather.classList.add("rainy-day");
+        currentWeather.classList.add("drizzle");
     }
     else if(code === 71 || code === 73 || code === 75) {
         currentWeather.classList.add("snow");

@@ -60,10 +60,7 @@
         <section class="current-weather">
           <!-- ============ LEFT SIDEBAR ============ -->
           <aside class="sidebar">
-            <a href="#" class="logo">
-              <img src="assets/images/logo.png" alt="Weather App logo" />
-            </a>
-
+            <span class="logo-text">Atmos</span>
             <div class="side-block">
               <h2 class="side-label">Status</h2>
               <section class="weather-details">
@@ -217,83 +214,115 @@
                 <i class="fa-regular fa-calendar-days"></i>
                 <h2>5-Day Forecast</h2>
               </div>
+              <div class="forecast-chart">
+                <svg
+                  class="forecast-wave"
+                  viewBox="0 0 500 70"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient
+                      id="waveFade"
+                      gradientUnits="userSpaceOnUse"
+                      x1="0"
+                      y1="0"
+                      x2="500"
+                      y2="0"
+                    >
+                      <stop offset="0" stop-color="#fff" stop-opacity="0" />
+                      <stop
+                        offset="0.12"
+                        stop-color="#fff"
+                        stop-opacity="0.9"
+                      />
+                      <stop
+                        offset="0.88"
+                        stop-color="#fff"
+                        stop-opacity="0.9"
+                      />
+                      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path d="" />
+                </svg>
+                <ul class="forecast-list">
+                  <li class="forecast-day">
+                    <h3 class="forecast-date" id="day-1">Mon</h3>
+                    <img
+                      src="assets/icons/sunny.png"
+                      alt="Sunny"
+                      class="forecast-icon"
+                    />
+                    <p class="forecast-condition">Sunny</p>
+                    <p class="forecast-temp">
+                      <span class="max-temp">--°C</span>
+                      /
+                      <span class="min-temp">--°C</span>
+                    </p>
+                  </li>
 
-              <ul class="forecast-list">
-                <li class="forecast-day">
-                  <h3 class="forecast-date" id="day-1">Mon</h3>
-                  <img
-                    src="assets/icons/sunny.png"
-                    alt="Sunny"
-                    class="forecast-icon"
-                  />
-                  <p class="forecast-condition">Sunny</p>
-                  <p class="forecast-temp">
-                    <span class="max-temp">--°C</span>
-                    /
-                    <span class="min-temp">--°C</span>
-                  </p>
-                </li>
+                  <li class="forecast-day">
+                    <h3 class="forecast-date" id="day-2">Tue</h3>
+                    <img
+                      src="assets/icons/cloud.png"
+                      alt="Cloudy"
+                      class="forecast-icon"
+                    />
+                    <p class="forecast-condition">Cloudy</p>
+                    <p class="forecast-temp">
+                      <span class="max-temp">--°C</span>
+                      /
+                      <span class="min-temp">--°C</span>
+                    </p>
+                  </li>
 
-                <li class="forecast-day">
-                  <h3 class="forecast-date" id="day-2">Tue</h3>
-                  <img
-                    src="assets/icons/cloud.png"
-                    alt="Cloudy"
-                    class="forecast-icon"
-                  />
-                  <p class="forecast-condition">Cloudy</p>
-                  <p class="forecast-temp">
-                    <span class="max-temp">--°C</span>
-                    /
-                    <span class="min-temp">--°C</span>
-                  </p>
-                </li>
+                  <li class="forecast-day">
+                    <h3 class="forecast-date" id="day-3">Wed</h3>
+                    <img
+                      src="assets/icons/sunny.png"
+                      alt="Sunny"
+                      class="forecast-icon"
+                    />
+                    <p class="forecast-condition">Sunny</p>
+                    <p class="forecast-temp">
+                      <span class="max-temp">--°C</span>
+                      /
+                      <span class="min-temp">--°C</span>
+                    </p>
+                  </li>
 
-                <li class="forecast-day">
-                  <h3 class="forecast-date" id="day-3">Wed</h3>
-                  <img
-                    src="assets/icons/sunny.png"
-                    alt="Sunny"
-                    class="forecast-icon"
-                  />
-                  <p class="forecast-condition">Sunny</p>
-                  <p class="forecast-temp">
-                    <span class="max-temp">--°C</span>
-                    /
-                    <span class="min-temp">--°C</span>
-                  </p>
-                </li>
+                  <li class="forecast-day">
+                    <h3 class="forecast-date" id="day-4">Thu</h3>
+                    <img
+                      src="assets/icons/rainy.png"
+                      alt="Rainy"
+                      class="forecast-icon"
+                    />
+                    <p class="forecast-condition">Rainy</p>
+                    <p class="forecast-temp">
+                      <span class="max-temp">--°C</span>
+                      /
+                      <span class="min-temp">--°C</span>
+                    </p>
+                  </li>
 
-                <li class="forecast-day">
-                  <h3 class="forecast-date" id="day-4">Thu</h3>
-                  <img
-                    src="assets/icons/rainy.png"
-                    alt="Rainy"
-                    class="forecast-icon"
-                  />
-                  <p class="forecast-condition">Rainy</p>
-                  <p class="forecast-temp">
-                    <span class="max-temp">--°C</span>
-                    /
-                    <span class="min-temp">--°C</span>
-                  </p>
-                </li>
-
-                <li class="forecast-day">
-                  <h3 class="forecast-date" id="day-5">Fri</h3>
-                  <img
-                    src="assets/icons/partly-cloudy.png"
-                    alt="Cloudy"
-                    class="forecast-icon"
-                  />
-                  <p class="forecast-condition">Cloudy</p>
-                  <p class="forecast-temp">
-                    <span class="max-temp">--°C</span>
-                    /
-                    <span class="min-temp">--°C</span>
-                  </p>
-                </li>
-              </ul>
+                  <li class="forecast-day">
+                    <h3 class="forecast-date" id="day-5">Fri</h3>
+                    <img
+                      src="assets/icons/partly-cloudy.png"
+                      alt="Cloudy"
+                      class="forecast-icon"
+                    />
+                    <p class="forecast-condition">Cloudy</p>
+                    <p class="forecast-temp">
+                      <span class="max-temp">--°C</span>
+                      /
+                      <span class="min-temp">--°C</span>
+                    </p>
+                  </li>
+                </ul>
+              </div>
             </section>
           </div>
         </section>

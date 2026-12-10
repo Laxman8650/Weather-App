@@ -29,3 +29,5 @@ export const tryAgain = document.querySelector("#try-again");
 export const errorMsg = document.querySelector("#error-msg");
 export const errorTitle = document.querySelector("#error-title");
 export const locationBtn = document.getElementById("my-location");
+export const forecastChart = document.querySelector(".forecast-chart");
+export const wavePath = document.querySelector(".forecast-wave path");

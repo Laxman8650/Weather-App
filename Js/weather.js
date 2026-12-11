@@ -176,7 +176,7 @@ export function showsearchResult(locations, onSelect){
 
 
 export function updateWeatherBackground(code, is_day){
-    currentWeather.classList.remove("night", "sunny", "partly-cloud", "cloudy", "rainy-night", "rainy", "foggy", "drizzle", "snow", "thunderstorm");
+currentWeather.classList.remove("earth", "night", "sunny", "partly-cloud", "cloudy", "rainy-night", "rainy", "foggy", "drizzle", "snow", "thunderstorm");
    if((code === 0 || code === 1) && is_day === 0)
      {
      currentWeather.classList.add("night");

@@ -1,4 +1,26 @@
 /* =========================================
+   ATMOS WEATHER APP: style.css
+
+   INDEX
+    1. Reset & theme variables
+    2. Weather accents
+    3. Body & page container
+    4. Controls (buttons)
+    5. App frame + weather photos
+    6. Sidebar
+    7. Stage: top bar + hero
+    8. Forecast + wave line
+    9. Footer
+   10. Cursor spotlight
+   11. Overlays: error, loading, search
+   12. Default Earth state (light + dark)
+   13. Dark theme overrides
+   14. Responsive
+   15. Reduced motion
+========================================= */
+
+
+/* =========================================
    1. RESET & THEME VARIABLES
 ========================================= */
 
@@ -16,7 +38,7 @@
     --on-accent: #14201A;
 
     /* Accent (weather classes override these) */
-    --accent: #7FB069;
+    --accent: #7ff007;
     --tint: rgba(127, 176, 105, 0.18);
     --accent-glow: color-mix(in srgb, var(--accent) 45%, transparent);
 
@@ -51,9 +73,9 @@ body.dark-theme {
 
 /* =========================================
    2. WEATHER ACCENTS
-   Optional: JS adds ONE of these classes to <body>
+   JS adds ONE of these classes to <body>
    to change the accent colour. The background
-   photo is NOT changed here (see .current-weather).
+   photo is NOT changed here (see section 5).
 ========================================= */
 
 body.sunny {
@@ -76,7 +98,7 @@ body.night {
     --tint: rgba(167, 139, 250, 0.20);
 }
 
-body.rainy-day {
+body.rainy {
     --accent: #6C8CFF;
     --tint: rgba(108, 140, 255, 0.20);
 }
@@ -115,7 +137,7 @@ body {
 }
 
 .container {
-    width:100%;
+    width: 100%;
     margin: 0;
     display: flex;
     flex-direction: column;
@@ -124,45 +146,7 @@ body {
 
 
 /* =========================================
-   4. SIDEBAR GLASS
-========================================= */
-
-.sidebar {
-    background:
-        linear-gradient(135deg, var(--tint), transparent 65%),
-        linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(100%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-top-color: rgba(255, 255, 255, 0.4);
-    border-left-color: rgba(255, 255, 255, 0.4);
-    box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
-}
-.logo-text{
-    text-align: center;
-    font-weight: 200;
-    font-size: 1.3rem;
-    color: var(--color-muted);  
-}
-.logo-text::first-letter{
-    font-weight: 200;
-    font-size: 1.6rem; 
-}
-
-/* Small inner surfaces */
-.detail-item,
-.area-card,
-.area-pill,
-.high-low p {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-
-/* =========================================
-   5. CONTROLS
+   4. CONTROLS (BUTTONS)
 ========================================= */
 
 .my-location,
@@ -195,6 +179,7 @@ body {
 .my-location:hover:not(:disabled),
 .open-search-btn:hover {
     border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 30%, rgba(255, 255, 255, 0.15));
     box-shadow: 0 0 14px var(--accent-glow);
     transform: translateY(-2px);
 }
@@ -210,14 +195,11 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-
     border: none;
     border-radius: 50%;
     cursor: pointer;
-
     background-color: var(--accent);
     color: var(--on-accent);
-
     transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.4s ease;
 }
 
@@ -240,8 +222,8 @@ body {
 
 
 /* =========================================
-   6. APP FRAME
-   One big rounded frame: sidebar | stage.
+   5. APP FRAME + WEATHER PHOTOS
+   One big frame: sidebar | stage.
    JS adds the weather class (sunny, cloudy...)
    to .current-weather, which sets the photo.
 ========================================= */
@@ -255,6 +237,7 @@ body {
 .current-weather {
     --color-text: #FFFFFF;
     --color-muted: rgba(255, 255, 255, 0.68);
+    --overlay: 0.4;
     color: #FFFFFF;
     position: relative;
     overflow: hidden;
@@ -267,13 +250,13 @@ body {
     border-radius: 0;
     border: none;
     box-shadow: none;
-     --overlay: 0.4;  
     background-color: #05080f;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 }
 
+/* Dark parda: image ke upar, content ke neeche */
 .current-weather::before {
     content: "";
     position: absolute;
@@ -281,10 +264,12 @@ body {
     background-color: rgba(0, 0, 0, var(--overlay));
     z-index: 1;
 }
+
+/* Weather photos ka overlay */
 .current-weather:is(.sunny, .partly-cloud, .cloudy, .night,
                     .rainy, .rainy-night, .foggy,
                     .thunderstorm, .snow, .drizzle) {
-    --overlay: 0.5;             /* weather photos ke liye pehle jaisa */
+    --overlay: 0.5;
 }
 
 .sidebar,
@@ -294,85 +279,768 @@ body {
 }
 
 /* Dynamic weather photo (JS adds the class to .current-weather) */
-
-.current-weather.sunny {
-     background-image: url("./assets/images/sunny.jpg"); 
-    }
-.current-weather.partly-cloud {
-     background-image: url("./assets/images/partly-cloud.jpg");
-     }
-.current-weather.cloudy {
-     background-image: url("./assets/images/cloudy.jpg"); 
-    }
-.current-weather.night {
-     background-image: url("./assets/images/night.jpg"); 
-    }
-.current-weather.drizzle{
-     background-image: url("./assets/images/drizzle.jpg");
-     }
-.current-weather.rainy-night{
-     background-image: url("./assets/images/rainy-night.avif"); 
-    }
-.current-weather.rainy{
-     background-image: url("./assets/images/rainy.png"); 
-    }
-.current-weather.foggy{
-     background-image: url("./assets/images/foggy.jpg");
-     }
-.current-weather.thunderstorm{
-     background-image: url("./assets/images/thunderstorm.jpg");
-     }
-.current-weather.snow{
-     background-image: url("./assets/images/snow.png"); 
-    }
+.current-weather.sunny        { background-image: url("./assets/images/sunny.jpg"); }
+.current-weather.partly-cloud { background-image: url("./assets/images/partly-cloud.jpg"); }
+.current-weather.cloudy       { background-image: url("./assets/images/cloudy.jpg"); }
+.current-weather.night        { background-image: url("./assets/images/night.jpg"); }
+.current-weather.drizzle      { background-image: url("./assets/images/drizzle.jpg"); }
+.current-weather.rainy-night  { background-image: url("./assets/images/rainy-night.avif"); }
+.current-weather.rainy        { background-image: url("./assets/images/rainy.png"); }
+.current-weather.foggy        { background-image: url("./assets/images/foggy.jpg"); }
+.current-weather.thunderstorm { background-image: url("./assets/images/thunderstorm.jpg"); }
+.current-weather.snow         { background-image: url("./assets/images/snow.png"); }
 
 
-/* ===== Default Earth: DARK theme ===== */
-body.dark-theme .current-weather.earth {
-    background-image: url("./assets/images/earth.png");
-    --overlay: 0.45;
+/* =========================================
+   6. SIDEBAR
+========================================= */
+
+/* ----- Sidebar card (glass) ----- */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-self: start;            /* content jitni height */
+    padding: 1rem;
+    border-radius: 14px;
+    /* border: none; */
+     background:
+        linear-gradient(135deg, var(--tint), transparent 70%),
+        rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px) ;
+    border: 0.5px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
-/* ===== Default Earth: LIGHT theme ===== */
-body:not(.dark-theme) .current-weather.earth {
-    background-image: url("./assets/images/earth_l.png");
-       background-color: #DDEBF7;   /* sirf fallback, image load hone tak */
-}
+/* ----- Logo ----- */
 
-body:not(.dark-theme) .current-weather.earth .stage {
-    text-shadow: none;
-}
-
-/* 3) White hardcoded colours ko dark karo */
-body:not(.dark-theme) .current-weather.earth .weather-condition {
+.logo-text {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-text) 15%, transparent);
+    font-size: 1.35rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
     color: var(--color-text);
 }
 
-body:not(.dark-theme) .current-weather.earth .max-temp {
-    color: rgba(20, 32, 26, 0.55);
+.logo-text i {
+    font-size: 1.2rem;
+    color: var(--accent);
 }
 
-body:not(.dark-theme) .current-weather.earth .forecast-day:first-child .max-temp,
-body:not(.dark-theme) .current-weather.earth .forecast-day:hover .max-temp {
-    color: #14201A;
+/* ----- Section labels + divider ----- */
+
+.side-label {
+    margin-bottom: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
 }
 
-body:not(.dark-theme) .current-weather.earth .forecast-list:hover .forecast-day:first-child:not(:hover) .max-temp {
-    color: rgba(20, 32, 26, 0.55);
+.side-block + .side-block {
+    padding-top: 1.25rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
 }
 
-/* 4) Glass cards: light image par thode gehre */
-body:not(.dark-theme) .current-weather.earth .detail-item,
-body:not(.dark-theme) .current-weather.earth .area-card,
-body:not(.dark-theme) .current-weather.earth .area-pill,
-body:not(.dark-theme) .current-weather.earth .high-low p {
-    background: rgba(255, 255, 255, 0.5);
-    border-color: rgba(20, 32, 26, 0.12);
+/* ----- Status tiles (2x2 glass) ----- */
+
+.details-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
 }
+.detail-item {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: min(100%, 150px);
+    justify-self: center;
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.10);
+    transition: box-shadow 0.3s ease;
+}
+.detail-item:hover {
+    border-color: var(--accent);
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.16),
+        0 0 14px var(--accent-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.detail-item::before {
+    display: none;   /* purani sheen ab nahi chahiye */
+}
+
+/* ----- Ring ----- */
+
+.ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);   /* ring upar se shuru ho */
+}
+
+.ring circle {
+    fill: none;
+    stroke-width: 5;
+}
+
+.ring-track {
+    stroke: color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+
+.ring-fill {
+    stroke: var(--color-text);
+    stroke-linecap: round;
+    stroke-dasharray: var(--p, 0) 100;   /* --p JS se aata hai (0 se 100) */
+    transition: stroke-dasharray 1s ease, stroke 0.3s ease;
+}
+
+.detail-item:hover .ring-fill {
+    stroke: var(--accent);
+}
+
+/* ----- Ring ke andar ka text ----- */
+
+/* dt pehle aur dd baad mein hai (HTML), column-reverse se value upar dikhti hai */
+.details-info {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+    gap: 0.2rem;
+}
+
+.details-info dd {
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.details-info dd small {
+    margin-left: 2px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: var(--color-muted);
+}
+
+.details-info dt {
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+/* dt pehle aur dd baad mein hai (HTML), column-reverse se value upar dikhti hai */
+
+
+.detail-item.animate-card {
+    opacity: 0;
+    transform: translateY(15px);
+    animation: animateCard 0.9s ease forwards;
+}
+
+.detail-item.animate-card:nth-child(1) { animation-delay: 0.2s; }
+.detail-item.animate-card:nth-child(2) { animation-delay: 0.4s; }
+.detail-item.animate-card:nth-child(3) { animation-delay: 0.6s; }
+.detail-item.animate-card:nth-child(4) { animation-delay: 0.8s; }
+
+@keyframes animateCard {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ----- Select area ----- */
+
+.area-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.allow-location {
+    position: relative;
+}
+
+.allow-location > i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    color: #FFFFFF;
+    pointer-events: none;
+}
+
+/* Primary button: "Allow Location" */
+body .sidebar .area-card .my-location {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    background: #2F3E2F;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    text-align: center;
+}
+
+body .sidebar .area-card .my-location:hover:not(:disabled) {
+    background: color-mix(in srgb, #2F3E2F 75%, var(--accent));
+    border-color: var(--accent);
+}
+
+.area-hint {
+    font-size: 0.72rem;
+    line-height: 1.4;
+    color: var(--color-muted);
+}
+ 
+/* File: style.css */
+/* Section 6 (SIDEBAR) mein, ".area-pill" se pehle ye naya block add karo */
+
+.globe-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 0.8rem 0 1rem;
+}
+
+.globe {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+     background:
+        url("./assets/images/india-map.png") 32% center / cover no-repeat,
+        #050b14;  /* image load hone tak fallback */
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.35),
+        inset 6px 6px 12px rgba(255, 255, 255, 0.25),
+        inset -12px -12px 20px rgba(0, 0, 0, 0.55);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.globe::before {
+    content: "";
+    position: absolute;
+    inset: -2px;  
+    border-radius: 50%;
+    border: 1px solid #e4d105;
+    opacity: 0.7;
+    pointer-events: none;
+    box-shadow: 0 0 10px var(--accent-glow);
+    transition: opacity 0.3s ease, box-shadow 0.3s ease;
+}
+.globe:hover::before {
+    opacity: 1;
+    box-shadow: 0 0 18px #7fff00;
+}
+
+.globe:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.globe-pin {
+    position: absolute;
+    left: var(--x, 50%);
+    top: var(--y, 50%);
+    transform: translate(-50%, -70%);
+    font-size: 1.3rem;
+    color: rgb(254, 252, 252);
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+    pointer-events: none;
+}
+.pin-2 {
+    --x: 22%;
+    --y: 40%;
+    font-size: 1rem;   
+    color:#7fff00   /* thoda chhota, taaki pehla pin alag dikhe */
+}
+/* City ka naam header mein pehle se hai. main.js is element ko use karta hai,
+   isliye HTML se delete nahi karna, sirf chhupa rakha hai */
+.area-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: var(--color-text);
+}
+
+#city-name {
+    min-width: 0;
+    font-size: 0.9rem;
+    font-weight: 650;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 
 /* =========================================
-   7. ERROR MODAL
+   7. STAGE: TOP BAR + HERO
 ========================================= */
+
+.stage {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+    padding-top: 0.25rem;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.8rem;
+}
+
+.location {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.current-date {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    white-space: nowrap;
+}
+
+.current-date::before { content: "( "; }
+.current-date::after  { content: " )"; }
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Hero */
+
+.current-weather-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 2rem;
+}
+
+.weather-info {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+        "temp pills"
+        "cond cond";
+    align-items: center;
+    column-gap: 1.5rem;
+    row-gap: 1rem;
+}
+
+.weather-main-info { display: contents; }
+
+.current-temp {
+    grid-area: temp;
+    line-height: 1;
+}
+
+.temp-number {
+    font-size: 7rem;
+    font-weight: 200;
+    letter-spacing: -3px;
+    font-variant-numeric: tabular-nums;
+}
+
+.temp-unit {
+    position: relative;
+    top: 0.9rem;
+    font-size: 2rem;
+    font-weight: 300;
+    vertical-align: top;
+}
+
+.temp-info {
+    grid-area: pills;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.temp-info > p:first-child {
+    color: var(--color-muted);
+}
+
+.high-low {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+}
+
+.high-low p {
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.weather-condition {
+    grid-area: cond;
+    font-size: clamp(2rem, 4.4vw, 3.6rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.weather-icon {
+    width: 130px;
+    height: 130px;
+    justify-self: end;
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 6px 9px rgba(0, 0, 0, 0.5))
+        drop-shadow(0 0 14px rgba(255, 255, 255, 0.2));
+
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+.weather-info.show-text .weather-main-info > *,
+.weather-info.show-text .temp-info > * {
+    animation: textReveal 0.8s ease both;
+}
+
+@keyframes textReveal {
+    from { opacity: 0; transform: translateX(-25px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+
+/* =========================================
+   8. FORECAST + WAVE LINE
+========================================= */
+
+.forecast {
+    margin-top: auto;
+}
+
+.forecast-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+.forecast-heading h2 {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.forecast-chart {
+    position: relative;
+    --wave-top: 125px;   /* wave kitni neeche se shuru ho */
+    --wave-h: 70px;      /* wave ki height (wave.js ka H) */
+}
+
+.forecast-list {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    min-height: 250px;
+    list-style: none;
+}
+
+.forecast-wave {
+    position: absolute;
+    left: 0;
+    top: var(--wave-top);
+    width: 100%;
+    height: var(--wave-h);
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* patli wave, kinaron par fade */
+.forecast-wave path {
+    fill: none;
+    stroke: url(#waveFade);
+    stroke-width: 1.2;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.45));
+}
+
+/* --on: 1 = active din (aaj ya jis par cursor ho), 0 = baaki */
+.forecast-day { --on: 0; }
+.forecast-day:first-child,
+.forecast-day:hover { --on: 1; }
+.forecast-list:hover .forecast-day:first-child:not(:hover) { --on: 0; }
+
+.wave-dot {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--wave-top) + var(--dot-y, 35px));
+
+    width:  calc(6px + 4px * var(--on));
+    height: calc(6px + 4px * var(--on));
+    margin: calc(-3px - 2px * var(--on)) 0 0 calc(-3px - 2px * var(--on));
+
+    border-radius: 50%;
+    background: rgba(255, 255, 255, calc(0.8 + 0.2 * var(--on)));
+    box-shadow:
+        0 0 calc(10px * var(--on)) calc(2px * var(--on)) #fff,
+        0 0 calc(24px * var(--on)) calc(8px * var(--on)) var(--accent-glow);
+
+    opacity: 0;
+    transition: width 0.25s, height 0.25s, margin 0.25s, box-shadow 0.25s;
+}
+
+.forecast-chart.has-data .wave-dot { opacity: 1; }
+
+/* star jaisi chamak: patli "+" cross */
+.wave-dot::before {
+    content: "";
+    position: absolute;
+    inset: -24px;
+    pointer-events: none;
+    background:
+        linear-gradient(to right,  transparent, #fff, transparent) center / 100% 1px no-repeat,
+        linear-gradient(to bottom, transparent, #fff, transparent) center / 1px 100% no-repeat;
+    opacity: var(--on);
+    transition: opacity 0.25s;
+}
+
+/* patli tooti hui vertical line */
+.wave-dot::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1px;
+    height: 110px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.75) 0 4px,
+        transparent 4px 8px
+    );
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+
+    opacity: var(--on);
+    transition: opacity 0.25s;
+}
+
+/* active din ka temperature white */
+.forecast-day:hover .max-temp {
+    color: #fff;
+    font-weight: 400;
+}
+
+.forecast-list:hover .forecast-day:first-child:not(:hover) .max-temp {
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 300;
+}
+
+.forecast-day {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.2rem 0.5rem;
+}
+
+.forecast-date {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.forecast-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    filter: drop-shadow(0 1.5px 1px rgba(0, 0, 0, 0.5));
+}
+
+.forecast-condition {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--color-muted);
+}
+
+.forecast-temp {
+    margin-top: auto;
+    white-space: nowrap;
+    color: var(--color-muted);
+}
+
+.max-temp {
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.min-temp {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-muted);
+}
+
+/* first column = today: highlighted */
+.forecast-day:first-child .max-temp {
+    font-weight: 400;
+    color: #FFFFFF;
+}
+
+.forecast-day.animate-forecast > * {
+    animation: forecastPop 0.55s ease both;
+}
+
+.forecast-day.animate-forecast:nth-child(1) > * { animation-delay: 0.2s; }
+.forecast-day.animate-forecast:nth-child(2) > * { animation-delay: 0.35s; }
+.forecast-day.animate-forecast:nth-child(3) > * { animation-delay: 0.5s; }
+.forecast-day.animate-forecast:nth-child(4) > * { animation-delay: 0.65s; }
+.forecast-day.animate-forecast:nth-child(5) > * { animation-delay: 0.8s; }
+
+@keyframes forecastPop {
+    from { opacity: 0; transform: scale(0.88); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+
+/* =========================================
+   9. FOOTER
+========================================= */
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    padding: 1rem 0.5rem 0;
+    border-top: 1px solid var(--glass-edge-soft);
+
+    color: #FFFFFF;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+.creator-name {
+    display: inline-block;
+    font-weight: 800;
+    border-bottom: 2px solid var(--accent);
+    transition: transform 0.3s ease;
+}
+
+.creator-name:hover {
+    transform: translateY(-2px);
+}
+
+.footer p:last-child {
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Light mode: cream page par white text nahi dikhta, isliye dark */
+body:not(.dark-theme) .footer {
+    color: var(--color-text);
+    text-shadow: none;
+    border-top-color: rgba(20, 32, 26, 0.15);
+}
+
+
+/* =========================================
+   10. CURSOR SPOTLIGHT
+   effects.js sets --mx / --my on hovered elements.
+========================================= */
+
+.current-weather::after,
+.detail-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+
+    background: radial-gradient(
+        140px circle at var(--mx, 50%) var(--my, 50%),
+        color-mix(in srgb, var(--accent) 38%, transparent),
+        transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.current-weather::after {
+    z-index: 1;
+    background: radial-gradient(
+        250px circle at var(--mx, 50%) var(--my, 50%),
+        color-mix(in srgb, var(--accent) 22%, transparent),
+        transparent 65%
+    );
+}
+
+.current-weather:hover::after,
+.detail-item:hover::after {
+    opacity: 1;
+}
+
+
+/* =========================================
+   11. OVERLAYS: ERROR, LOADING, SEARCH
+========================================= */
+
+/* ----- Error modal ----- */
 
 .error-modal {
     position: fixed;
@@ -527,10 +1195,7 @@ body:not(.dark-theme) .current-weather.earth .high-low p {
     to   { opacity: 1; transform: translateY(0); }
 }
 
-
-/* =========================================
-   8. LOADING OVERLAY
-========================================= */
+/* ----- Loading overlay ----- */
 
 .loading {
     position: fixed;
@@ -579,10 +1244,7 @@ body:not(.dark-theme) .current-weather.earth .high-low p {
     text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
 }
 
-
-/* =========================================
-   9. SEARCH OVERLAY
-========================================= */
+/* ----- Search overlay ----- */
 
 .search-overlay {
     position: fixed;
@@ -686,594 +1348,133 @@ body:not(.dark-theme) .current-weather.earth .high-low p {
 
 
 /* =========================================
-   10. SIDEBAR CONTENT
+   12. DEFAULT EARTH STATE
+   Page load par (weather aane se pehle)
+   .current-weather par "earth" class hoti hai.
+   Weather load hone par JS ye class hata deta hai.
 ========================================= */
 
-.sidebar {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 1.25rem;
-    border-radius: 26px;
+/* ----- Dark theme ----- */
+
+body.dark-theme .current-weather.earth {
+    background-image: url("./assets/images/earth.png");
+    --overlay: 0.45;
 }
 
-.logo {
-    align-self: center;
-    display: inline-flex;
-    padding: 0.3rem 0.8rem;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.88);
+/* ----- Light theme ----- */
+
+body:not(.dark-theme) .current-weather.earth {
+    background-image: url("./assets/images/earth_l.png");
+    background-color: #dbddde;   /* fallback, image load hone tak */
+    --color-text: #0e1511;
+    --color-muted: #121313;
+    color: #14201A;
 }
 
-.logo img {
-    width: 96px;
-    display: block;
+/* halka parda (image ke upar) */
+body:not(.dark-theme) .current-weather.earth::before {
+    background-color: rgba(2, 2, 2, 0.12);
 }
 
-.side-label {
-    margin-bottom: 0.6rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--color-muted);
+body:not(.dark-theme) .current-weather.earth .stage {
+    text-shadow: none;
 }
 
-.side-block:last-child {
-    margin-top: auto;
+/* hardcoded white text -> dark */
+body:not(.dark-theme) .current-weather.earth .weather-condition {
+    color: var(--color-text);
 }
 
-/* Status list (4 rows) */
-
-.details-list {
-    display: grid;
-    gap: 0.6rem;
+body:not(.dark-theme) .current-weather.earth .max-temp,
+body:not(.dark-theme) .current-weather.earth .forecast-list:hover .forecast-day:first-child:not(:hover) .max-temp {
+    color: rgba(20, 32, 26, 0.55);
 }
 
-.detail-item {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    padding: 0.7rem 0.9rem;
-    border-radius: 999px;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    
+body:not(.dark-theme) .current-weather.earth .forecast-day:first-child .max-temp,
+body:not(.dark-theme) .current-weather.earth .forecast-day:hover .max-temp {
+    color: #14201A;
 }
 
-.detail-item:hover {
-    border-color: var(--accent);
+/* Sidebar glass */
+body:not(.dark-theme) .current-weather.earth .sidebar {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.08));
+    backdrop-filter: blur(10px) saturate(130%);
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+        0 10px 30px rgba(30, 70, 120, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
-.detail-item img {
-    width: 36px;
-    height: 36px;
-    object-fit: contain;
-    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
-}
-
-.details-info dt {
-    font-size: 0.78rem;
-    font-weight: 500;
-    color: var(--color-muted);
-}
-
-.details-info dd {
-    font-size: 1.1rem;
+body:not(.dark-theme) .current-weather.earth .side-label {
+    color: #2F3E36;
     font-weight: 700;
 }
 
-.detail-item.animate-card {
-    opacity: 0;
-    transform: translateY(15px);
-    animation: animateCard 0.9s ease forwards;
+/* Status tiles: zyada safed glass */
+
+body:not(.dark-theme) .current-weather.earth .detail-item {
+    background: rgba(255, 255, 255, 0.30);
+    box-shadow: 0 6px 16px rgba(30, 70, 120, 0.12);
 }
 
-.detail-item.animate-card:nth-child(1) { animation-delay: 0.2s; }
-.detail-item.animate-card:nth-child(2) { animation-delay: 0.4s; }
-.detail-item.animate-card:nth-child(3) { animation-delay: 0.6s; }
-.detail-item.animate-card:nth-child(4) { animation-delay: 0.8s; }
-
-@keyframes animateCard {
-    to { opacity: 1; transform: translateY(0); }
+body:not(.dark-theme) .current-weather.earth .detail-item:hover {
+    border-color: var(--accent);
 }
 
-/* Select area */
-
-.area-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-    padding: 1rem;
-    border-radius: 18px;
+body:not(.dark-theme) .current-weather.earth .detail-item img {
+    background: rgba(47, 62, 47, 0.08);
 }
 
-.allow-location {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
+/* High / Low pills */
+body:not(.dark-theme) .current-weather.earth .high-low p {
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.65);
 }
 
-.allow-location > i {
-    opacity: 0.8;
+/* Search button */
+body:not(.dark-theme) .current-weather.earth .open-search-btn {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(20, 32, 26, 0.15);
 }
 
-.area-hint {
-    font-size: 0.78rem;
-    line-height: 1.4;
-    color: var(--color-muted);
+body:not(.dark-theme) .current-weather.earth .open-search-btn:hover {
+    background: color-mix(in srgb, var(--accent) 30%, rgba(255, 255, 255, 0.5));
+    border-color: var(--accent);
 }
 
-.area-pill {
-    margin-top: 0.75rem;
-    padding: 0.75rem 1rem;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-
-    border-radius: 999px;
-    background: rgba(0, 0, 0, 0.3);
+/* Wave line + dots: white -> dark */
+body:not(.dark-theme) .current-weather.earth #waveFade stop {
+    stop-color: #14201A;
 }
 
-#city-name {
-    min-width: 0;
-    font-size: 0.9rem;
-    font-weight: 650;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+body:not(.dark-theme) .current-weather.earth .forecast-wave path {
+    filter: none;
 }
 
-
-/* =========================================
-   11. STAGE: TOP BAR + HERO
-========================================= */
-
-.stage {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    min-width: 0;
-    padding-top: 0.25rem;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+body:not(.dark-theme) .current-weather.earth .wave-dot {
+    background: #14201A;
+    box-shadow: none;
 }
 
-.header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-}
-
-.header-info {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.4rem 0.8rem;
-}
-
-.location {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    font-size: 1rem;
-    font-weight: 650;
-    white-space: nowrap;
-}
-
-.current-date {
-    font-size: 0.9rem;
-    color: var(--color-muted);
-    white-space: nowrap;
-}
-
-.current-date::before { content: "( "; }
-.current-date::after  { content: " )"; }
-
-.header-controls {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-/* Hero */
-
-.current-weather-content {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-    gap: 2rem;
-}
-
-.weather-info {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    grid-template-areas:
-        "temp pills"
-        "cond cond";
-    align-items: center;
-    column-gap: 1.5rem;
-    row-gap: 1rem;
-}
-
-.weather-main-info { display: contents; }
-
-.current-temp {
-    grid-area: temp;
-    line-height: 1;
-}
-
-.temp-number {
-    font-size: 7rem;
-    font-weight: 200;
-    letter-spacing: -3px;
-    font-variant-numeric: tabular-nums;
-}
-
-.temp-unit {
-    position: relative;
-    top: 0.9rem;
-    font-size: 2rem;
-    font-weight: 300;
-    vertical-align: top;
-}
-
-.temp-info {
-    grid-area: pills;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-
-    font-size: 0.85rem;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.temp-info > p:first-child {
-    color: var(--color-muted);
-}
-
-.high-low {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
-}
-
-.high-low p {
-    padding: 0.3rem 1rem;
-    border-radius: 999px;
-}
-
-.weather-condition {
-    grid-area: cond;
-    font-size: clamp(2rem, 4.4vw, 3.6rem);
-    font-weight: 300;
-    line-height: 1.1;
-    color: rgba(255, 255, 255, 0.8);
-}
-
-.weather-icon {
-    width: 130px;
-    height: 130px;
-    justify-self: end;
-    object-fit: contain;
-
-    filter:
-        drop-shadow(0 6px 9px rgba(0, 0, 0, 0.5))
-        drop-shadow(0 0 14px rgba(255, 255, 255, 0.2));
-
-    animation: floating 3s ease-in-out infinite;
-}
-
-@keyframes floating {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-6px); }
-}
-
-.weather-info.show-text .weather-main-info > *,
-.weather-info.show-text .temp-info > * {
-    animation: textReveal 0.8s ease both;
-}
-
-@keyframes textReveal {
-    from { opacity: 0; transform: translateX(-25px); }
-    to   { opacity: 1; transform: translateX(0); }
-}
-
-
-/* =========================================
-   12. FORECAST WITH WAVE LINE
-========================================= */
-
-.forecast {
-    margin-top: auto;
-}
-
-.forecast-heading {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 0.5rem;
-    font-size: 0.8rem;
-    color: var(--color-muted);
-}
-
-.forecast-heading h2 {
-    font-size: 0.8rem;
-    font-weight: 600;
-}
-
-.forecast-list {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    min-height: 250px;
-    list-style: none;
-}
-
-/* decorative wave behind the middle of each column */
-.forecast-chart {
-    position: relative;
-    --wave-top: 125px;   /* wave kitni neeche se shuru ho */
-    --wave-h: 70px;      /* wave ki height (wave.js ka H) */
-}
-
-.forecast-list {
-    grid-template-columns: repeat(5, minmax(0, 1fr));  /* barabar columns */
-}
-
-.forecast-wave {
-    position: absolute;
-    left: 0;
-    top: var(--wave-top);
-    width: 100%;
-    height: var(--wave-h);
-    overflow: visible;
-    pointer-events: none;
-}
-
-/* patli wave, kinaron par fade */
-.forecast-wave path {
-    fill: none;
-    stroke: url(#waveFade);
-    stroke-width: 1.2;                 /* patla: 2 se 1.2 */
-    vector-effect: non-scaling-stroke;
-    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.45));
-}
-
-/* --on: 1 = active din (aaj ya jis par cursor ho), 0 = baaki */
-.forecast-day { --on: 0; }
-.forecast-day:first-child,
-.forecast-day:hover { --on: 1; }
-.forecast-list:hover .forecast-day:first-child:not(:hover) { --on: 0; }
-
-.wave-dot {
-    position: absolute;
-    left: 50%;
-    top: calc(var(--wave-top) + var(--dot-y, 35px));
-
-    width:  calc(6px + 4px * var(--on));
-    height: calc(6px + 4px * var(--on));
-    margin: calc(-3px - 2px * var(--on)) 0 0 calc(-3px - 2px * var(--on));
-
-    border-radius: 50%;
-    background: rgba(255, 255, 255, calc(0.8 + 0.2 * var(--on)));
-    box-shadow:
-        0 0 calc(10px * var(--on)) calc(2px * var(--on)) #fff,
-        0 0 calc(24px * var(--on)) calc(8px * var(--on)) var(--accent-glow);
-
-    opacity: 0;
-    transition: width 0.25s, height 0.25s, margin 0.25s, box-shadow 0.25s;
-}
-
-.forecast-chart.has-data .wave-dot { opacity: 1; }
-
-/* star jaisi chamak: patli "+" cross */
-.wave-dot::before {
-    content: "";
-    position: absolute;
-    inset: -24px;
-    pointer-events: none;
+body:not(.dark-theme) .current-weather.earth .wave-dot::before {
     background:
-        linear-gradient(to right,  transparent, #fff, transparent) center / 100% 1px no-repeat,
-        linear-gradient(to bottom, transparent, #fff, transparent) center / 1px 100% no-repeat;
-    opacity: var(--on);
-    transition: opacity 0.25s;
+        linear-gradient(to right,  transparent, #14201A, transparent) center / 100% 1px no-repeat,
+        linear-gradient(to bottom, transparent, #14201A, transparent) center / 1px 100% no-repeat;
 }
 
-/* patli tooti hui vertical line */
-.wave-dot::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 1px;
-    height: 110px;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-
+body:not(.dark-theme) .current-weather.earth .wave-dot::after {
     background: repeating-linear-gradient(
         to bottom,
-        rgba(255, 255, 255, 0.75) 0 4px,
+        rgba(20, 32, 26, 0.6) 0 4px,
         transparent 4px 8px
     );
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
-            mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
-
-    opacity: var(--on);
-    transition: opacity 0.25s;
-}
-
-/* active din ka temperature bhi white */
-.forecast-day:hover .max-temp {
-    color: #fff;
-    font-weight: 400;
-}
-.forecast-list:hover .forecast-day:first-child:not(:hover) .max-temp {
-    color: rgba(255, 255, 255, 0.55);
-    font-weight: 300;
-}
-
-.forecast-day {
-    position: relative;
-    z-index: 1;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.2rem 0.5rem;
-}
-
-.forecast-date {
-    font-size: 1rem;
-    font-weight: 500;
-}
-
-.forecast-icon {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
-    filter: drop-shadow(0 1.5px 1px rgba(0, 0, 0, 0.5));
-}
-
-.forecast-condition {
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--color-muted);
-}
-
-.forecast-temp {
-    margin-top: auto;
-    white-space: nowrap;
-    color: var(--color-muted);
-}
-
-.max-temp {
-    font-size: 1.6rem;
-    font-weight: 300;
-    color: rgba(255, 255, 255, 0.55);
-}
-
-.min-temp {
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--color-muted);
-}
-
-/* first column = today: highlighted */
-.forecast-day:first-child .max-temp {
-    font-weight: 400;
-    color: #FFFFFF;
-}
-
-.forecast-day.animate-forecast > * {
-    animation: forecastPop 0.55s ease both;
-}
-
-.forecast-day.animate-forecast:nth-child(1) > * { animation-delay: 0.2s; }
-.forecast-day.animate-forecast:nth-child(2) > * { animation-delay: 0.35s; }
-.forecast-day.animate-forecast:nth-child(3) > * { animation-delay: 0.5s; }
-.forecast-day.animate-forecast:nth-child(4) > * { animation-delay: 0.65s; }
-.forecast-day.animate-forecast:nth-child(5) > * { animation-delay: 0.8s; }
-
-@keyframes forecastPop {
-    from { opacity: 0; transform: scale(0.88); }
-    to   { opacity: 1; transform: scale(1); }
 }
 
 
 /* =========================================
-   13. FOOTER
-========================================= */
-
-.footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-
-    padding: 1rem 0.5rem 0;
-    border-top: 1px solid var(--glass-edge-soft);
-
-    color: #FFFFFF;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
-}
-
-.creator-name {
-    display: inline-block;
-    font-weight: 800;
-    border-bottom: 2px solid var(--accent);
-    transition: transform 0.3s ease;
-}
-
-.creator-name:hover {
-    transform: translateY(-2px);
-}
-
-.footer p:last-child {
-    font-size: 0.8rem;
-    font-weight: 500;
-}
-
-
-/* =========================================
-   14. CURSOR SPOTLIGHT
-   JS sets --mx / --my on hovered elements.
-========================================= */
-
-.detail-item,
-.area-card {
-    position: relative;
-    isolation: isolate;
-}
-
-.current-weather::after,
-.detail-item::after,
-.area-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-
-    background: radial-gradient(
-        140px circle at var(--mx, 50%) var(--my, 50%),
-        color-mix(in srgb, var(--accent) 38%, transparent),
-        transparent 65%
-    );
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    z-index: -1;
-}
-
-.current-weather::after {
-    z-index: 1;
-    background: radial-gradient(
-       250px circle at var(--mx, 50%) var(--my, 50%),
-        color-mix(in srgb, var(--accent) 22%, transparent),
-        transparent 65%
-    );
-}
-
-.current-weather:hover::after,
-.detail-item:hover::after,
-.area-card:hover::after {
-    opacity: 1;
-}
-
-.my-location:hover:not(:disabled),
-.open-search-btn:hover {
-    background: color-mix(in srgb, var(--accent) 30%, rgba(255, 255, 255, 0.15));
-}
-
-
-/* =========================================
-   15. DARK THEME
-   Page background: moonlit landscape image,
-   applied the same way as in light mode.
+   13. DARK THEME OVERRIDES
+   Page background: moonlit landscape image.
 ========================================= */
 
 body.dark-theme {
@@ -1282,19 +1483,10 @@ body.dark-theme {
         url("./assets/images/dark-bg.png");
 }
 
-/* Logo is dark green: give it a light plate so it stays visible */
-body.dark-theme .logo {
-    padding: 0.3rem 0.7rem;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.88);
-}
-
-body.dark-theme .my-location,
 body.dark-theme .open-search-btn {
     background: rgba(255, 255, 255, 0.07);
 }
 
-body.dark-theme .my-location:hover:not(:disabled),
 body.dark-theme .open-search-btn:hover {
     background: color-mix(in srgb, var(--accent) 28%, rgba(255, 255, 255, 0.06));
 }
@@ -1338,21 +1530,13 @@ body.dark-theme .overlay-search-input::placeholder {
 
 
 /* =========================================
-   16. RESPONSIVE
+   14. RESPONSIVE
 ========================================= */
 
 @media (max-width: 1000px) {
     .current-weather {
         grid-template-columns: 1fr;
         min-height: 0;
-    }
-
-    .details-list {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .side-block:last-child {
-        margin-top: 0;
     }
 }
 
@@ -1390,15 +1574,23 @@ body.dark-theme .overlay-search-input::placeholder {
         font-size: 5rem;
     }
 
-    .forecast-list {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-}
+    .forecast-icon {
+        width: 36px;
+        height: 36px;
+    }
 
-.forecast-icon { width: 36px; height: 36px; }
-.forecast-condition,
-.min-temp { display: none; }
-.forecast-temp { font-size: 0; }          /* "/" bhi chhup jaye */
-.max-temp { font-size: 1.1rem; }
+    .forecast-condition,
+    .min-temp {
+        display: none;
+    }
+
+    .forecast-temp {
+        font-size: 0;        /* "/" bhi chhup jaye */
+    }
+
+    .max-temp {
+        font-size: 1.1rem;
+    }
 
     .footer {
         flex-direction: column;
@@ -1414,7 +1606,7 @@ body.dark-theme .overlay-search-input::placeholder {
 
 
 /* =========================================
-   17. REDUCED MOTION
+   15. REDUCED MOTION
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {

@@ -60,51 +60,81 @@
         <section class="current-weather earth">
           <!-- ============ LEFT SIDEBAR ============ -->
           <aside class="sidebar">
-            <span class="logo-text">Atmos</span>
+            <div class="logo-text">
+              <i class="fa-solid fa-cloud-sun"></i>
+              <span>Atmos</span>
+            </div>
             <div class="side-block">
               <h2 class="side-label">Status</h2>
               <section class="weather-details">
                 <dl class="details-list">
                   <div class="detail-item">
-                    <div class="detail-icons">
-                      <img src="assets/icons/humidity.png" alt="humidity" />
-                    </div>
+                    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+                      <circle class="ring-track" cx="50" cy="50" r="44" />
+                      <circle
+                        class="ring-fill"
+                        cx="50"
+                        cy="50"
+                        r="44"
+                        pathLength="100"
+                      />
+                    </svg>
                     <div class="details-info">
                       <dt>Humidity</dt>
-                      <dd id="humidity">--%</dd>
+                      <dd><span id="humidity">--</span><small>%</small></dd>
                     </div>
                   </div>
 
                   <div class="detail-item">
-                    <div class="detail-icons">
-                      <img src="assets/icons/wind.png" alt="wind-speed" />
-                    </div>
+                    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+                      <circle class="ring-track" cx="50" cy="50" r="44" />
+                      <circle
+                        class="ring-fill"
+                        cx="50"
+                        cy="50"
+                        r="44"
+                        pathLength="100"
+                      />
+                    </svg>
                     <div class="details-info">
-                      <dt>Wind Speed</dt>
-                      <dd id="wind-speed">-- km/h</dd>
+                      <dt>Wind</dt>
+                      <dd>
+                        <span id="wind-speed">--</span><small>km/h</small>
+                      </dd>
                     </div>
                   </div>
 
                   <div class="detail-item">
-                    <div class="detail-icons">
-                      <img src="assets/icons/sunny.png" alt="Uv-Index" />
-                    </div>
+                    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+                      <circle class="ring-track" cx="50" cy="50" r="44" />
+                      <circle
+                        class="ring-fill"
+                        cx="50"
+                        cy="50"
+                        r="44"
+                        pathLength="100"
+                      />
+                    </svg>
                     <div class="details-info">
                       <dt>UV Index</dt>
-                      <dd id="uv-index">--</dd>
+                      <dd><span id="uv-index">--</span></dd>
                     </div>
                   </div>
 
                   <div class="detail-item">
-                    <div class="detail-icons">
-                      <img
-                        src="assets/icons/pressure-gauge.png"
-                        alt="pressure-guage"
+                    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+                      <circle class="ring-track" cx="50" cy="50" r="44" />
+                      <circle
+                        class="ring-fill"
+                        cx="50"
+                        cy="50"
+                        r="44"
+                        pathLength="100"
                       />
-                    </div>
+                    </svg>
                     <div class="details-info">
                       <dt>Pressure</dt>
-                      <dd id="pressure">-- hPa</dd>
+                      <dd><span id="pressure">--</span><small>hPa</small></dd>
                     </div>
                   </div>
                 </dl>
@@ -114,6 +144,18 @@
             <div class="side-block">
               <h2 class="side-label">Select Area</h2>
               <div class="area-card">
+                <div class="globe-wrap">
+                  <button
+                    type="button"
+                    class="globe"
+                    id="globe-btn"
+                    aria-label="Choose location"
+                  >
+                    <i class="fa-solid fa-location-dot globe-pin"></i>
+                    <i class="fa-solid fa-location-dot globe-pin pin-2"></i>
+                    <!-- naya -->
+                  </button>
+                </div>
                 <div class="allow-location">
                   <i class="fa-solid fa-location-crosshairs"></i>
                   <button type="button" id="my-location" class="my-location">

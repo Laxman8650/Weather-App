@@ -3,7 +3,7 @@ import {
     searchInput, searchCloseBtn, openSearchBtn, searchOverlay,
     cityLocation, cityName, searchResult, loadingEffect,
     todayDate, closeBtn, errorModal, tryAgain,
-    errorMsg, errorTitle, locationBtn, tempInfo
+    errorMsg, errorTitle, locationBtn, tempInfo, globeBtn
 } from "./dom.js";
 
 import {
@@ -287,4 +287,9 @@ closeBtn.addEventListener("click", () => {
     searchInput.value = "";
     searchResult.innerHTML = "";
     clearTimeout(timerId);
+});
+
+globeBtn.addEventListener("click", () => {
+    searchOverlay.classList.add("active");
+    searchInput.focus();
 });

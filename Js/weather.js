@@ -1,15 +1,34 @@
 import { feelsLike, highTemp, lowTemp, tempNumber, weatherCondition, currentWeatherIcon, humidity, windSpeed, uvIndex, pressure, cityName, forecastDays, searchResult, currentWeather, tempInfo, weatherInfo, cardAnimate} from "./dom.js";
 import { drawForecastWave } from "./wave.js";
 
+
+function normalizeCode(code){
+    if(code === 56 || code === 57) return 53;                          // freezing drizzle -> drizzle
+    if(code === 66 || code === 67 || (code >= 80 && code <= 82)) return 63;  // freezing rain / showers -> rain
+    if(code === 77 || code === 85 || code === 86) return 73;          // snow grains / showers -> snow
+    if(code === 96 || code === 99) return 95;                          // hail -> thunderstorm
+    return code;
+}
+function setRing(el, value, min, max){
+    const item = el.closest(".detail-item");
+    const percent = Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100));
+    item.style.setProperty("--p", percent);
+}
  export function displayCurrentWeather(forecastData){
-    tempNumber.textContent = forecastData.current.temperature_2m;
-    feelsLike.textContent = forecastData.current.apparent_temperature;
+    const c = forecastData.current;
+    tempNumber.textContent = c.temperature_2m;
+    feelsLike.textContent = c.apparent_temperature;
     highTemp.textContent= forecastData.daily.temperature_2m_max[0];
     lowTemp.textContent=forecastData.daily.temperature_2m_min[0];
-    humidity.textContent= `${forecastData.current.relative_humidity_2m} %`;
-    windSpeed.textContent= `${forecastData.current.wind_speed_10m} km/h`;
-    uvIndex.textContent= `${forecastData.daily.uv_index_max[0]} hpa`;
-    pressure.textContent= forecastData.current.surface_pressure;
+    const uv = forecastData.daily.uv_index_max[0];
+    humidity.textContent  = c.relative_humidity_2m;
+    windSpeed.textContent = c.wind_speed_10m;
+    uvIndex.textContent   = uv;
+    pressure.textContent  = c.surface_pressure;
+    setRing(humidity,  c.relative_humidity_2m, 0, 100);
+    setRing(windSpeed, c.wind_speed_10m,       0, 50);
+    setRing(uvIndex,   uv,                     0, 11);
+    setRing(pressure,  c.surface_pressure,     950, 1050);
     updateWeatherBackground(
                         forecastData.current.weather_code,
                         forecastData.current.is_day
@@ -19,6 +38,7 @@ import { drawForecastWave } from "./wave.js";
 
 
 function getWeatherCode(code){
+     code = normalizeCode(code);
     if(code === 0){
         return "Clear Sky";
     }
@@ -49,7 +69,6 @@ function getWeatherCode(code){
     else {
         return "Unknown Weather "
     }
-    
 }
 
 
@@ -59,6 +78,7 @@ export function getWeatherCondition(forecastData){
 }
 
 export function showWeatherIcon(code, is_day){
+    code = normalizeCode(code);
   if((code === 0 || code === 1) && is_day === 0)
      {
      currentWeatherIcon.src = "assets/icons/night.png";
@@ -93,6 +113,7 @@ export function showWeatherIcon(code, is_day){
 }
 
 export function showForecast(forecastData){
+    console.log(forecastData.daily.weather_code);
     for(const [index, day] of forecastDays.entries()){
         // collect data from api
         const maxTemp= forecastData.daily.temperature_2m_max[index];
@@ -125,6 +146,7 @@ export function showForecast(forecastData){
 }
 
 export function getForecastIcon(code){
+    code = normalizeCode(code);
      if(code === 0){
         return "assets/icons/sunny.png";
     }
@@ -176,6 +198,7 @@ export function showsearchResult(locations, onSelect){
 
 
 export function updateWeatherBackground(code, is_day){
+    code = normalizeCode(code);
 currentWeather.classList.remove("earth", "night", "sunny", "partly-cloud", "cloudy", "rainy-night", "rainy", "foggy", "drizzle", "snow", "thunderstorm");
    if((code === 0 || code === 1) && is_day === 0)
      {

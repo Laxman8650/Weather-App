@@ -401,7 +401,7 @@ body {
 }
 
 .ring circle {
-    fill: none;
+fill: none;
  stroke-width: 6;
 }
 
@@ -732,21 +732,24 @@ body .sidebar .area-card .my-location:hover:not(:disabled) {
 
 .weather-icon {
     grid-area: icon; 
-   width: 75px;              /* PEHLE: 130px */
-    height: 75px;  
+    width: 80px;
+    height: 80px; 
     justify-self: start; 
     object-fit: contain;
-
-    filter:
-        drop-shadow(0 6px 9px rgba(0, 0, 0, 0.5))
-        drop-shadow(0 0 14px rgba(255, 255, 255, 0.2));
-
-    animation: floating 3s ease-in-out infinite;
+     translate: 0 -8px;
+    filter: drop-shadow(0 9px 7px rgba(0, 0, 0, 0.5));
 }
 
-@keyframes floating {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-6px); }
+.weather-icon[src*="night1"] {
+    scale: 1.35;
+}
+
+.weather-icon[src*="cloud1"] {
+    scale: 1.3;
+}
+
+.weather-icon[src*="partly-cloudy1"] {
+    scale: 1.3;
 }
 
 .weather-info.show-text .weather-main-info > *,
@@ -1483,7 +1486,9 @@ body:not(.dark-theme) .current-weather.earth .wave-dot::after {
         transparent 4px 8px
     );
 }
-
+body:not(.dark-theme) .current-weather.earth .weather-icon {
+    filter: brightness(0) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));   /* icon dark ho jayega */
+}
 
 /* =========================================
    13. DARK THEME OVERRIDES

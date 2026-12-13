@@ -81,16 +81,16 @@ export function showWeatherIcon(code, is_day){
     code = normalizeCode(code);
   if((code === 0 || code === 1) && is_day === 0)
      {
-     currentWeatherIcon.src = "assets/icons/night.png";
+     currentWeatherIcon.src = "assets/icons/night1.png";
   }
     else if((code === 1 || code === 0 ) && is_day === 1){
-        currentWeatherIcon.src = "assets/icons/sunny.png";
+        currentWeatherIcon.src = "assets/icons/sunny1.png";
     }
     else if(code === 2){
-       currentWeatherIcon.src = "assets/icons/partly-cloudy.png";
+       currentWeatherIcon.src = "assets/icons/partly-cloudy1.png";
     }
     else if(code === 3){
-       currentWeatherIcon.src = "assets/icons/cloud.png";
+       currentWeatherIcon.src = "assets/icons/cloud1.png";
     }
     else if(code === 61 || code === 63 || code === 65) {
         currentWeatherIcon.src = "assets/icons/rainy.png";
@@ -102,13 +102,13 @@ export function showWeatherIcon(code, is_day){
        currentWeatherIcon.src = "assets/icons/rainy.png";
     }
     else if(code === 71 || code === 73 || code === 75) {
-       currentWeatherIcon.src = "assets/icons/snow.png";
+       currentWeatherIcon.src = "assets/icons/snow1.png";
     }
     else if(code === 95){
-        currentWeatherIcon.src = "assets/icons/thunderstorm.png";
+        currentWeatherIcon.src = "assets/icons/thunderstorm1.png";
     }
    else {
-    currentWeatherIcon.src = "assets/icons/cloud.png";
+    currentWeatherIcon.src = "assets/icons/cloud1.png";
 }
 }
 

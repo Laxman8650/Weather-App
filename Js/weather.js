@@ -132,13 +132,13 @@ export function showForecast(forecastData){
         });
         const weatherCodes = day.querySelector(".forecast-condition");
          const conditionName = getWeatherCode(weatherCode);
-         const forecastIcon = day.querySelector(".forecast-icon");
+         
         // Display data 
          maxTempElement.textContent= `${maxTemp}°C`;
         minTempElement.textContent= `${minTemp}°C`;
          forecastDateElement.textContent = dayName;
          weatherCodes.textContent = conditionName;
-         forecastIcon.src = getForecastIcon(weatherCode);
+        
     }
     drawForecastWave(
   forecastData.daily.temperature_2m_max.slice(0, forecastDays.length)

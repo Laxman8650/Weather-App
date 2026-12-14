@@ -1370,8 +1370,8 @@ body .sidebar .area-card .my-location:hover:not(:disabled) {
 /* ----- Dark theme ----- */
 
 body.dark-theme .current-weather.earth {
-    background-image: url("./assets/images/earth.png");
-    --overlay: 0.6;
+    background-image: url("./assets/images/earth_n.png");
+    --overlay: 0.5;
 }
 
 /* ----- Light theme ----- */

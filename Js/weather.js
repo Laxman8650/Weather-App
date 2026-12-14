@@ -93,13 +93,13 @@ export function showWeatherIcon(code, is_day){
        currentWeatherIcon.src = "assets/icons/cloud1.png";
     }
     else if(code === 61 || code === 63 || code === 65) {
-        currentWeatherIcon.src = "assets/icons/rainy.png";
+        currentWeatherIcon.src = "assets/icons/rainy1.png";
     }
     else if(code === 45 || code === 48 ) {
-        currentWeatherIcon.src = "assets/icons/smoke.png";
+        currentWeatherIcon.src = "assets/icons/smoke1.png";
     }
     else if(code === 51 || code === 53 || code === 55) {
-       currentWeatherIcon.src = "assets/icons/rainy.png";
+       currentWeatherIcon.src = "assets/icons/rainy1.png";
     }
     else if(code === 71 || code === 73 || code === 75) {
        currentWeatherIcon.src = "assets/icons/snow1.png";

@@ -493,10 +493,7 @@ fill: none;
     z-index: 0;
     pointer-events: none;
 }
-/* File: style.css */
-/* Section 6 mein, ".detail-item:hover .ring-fill" block ke BAAD ye ADD karo: */
 
-/* Chhupa hua card: ring chupke se khaali ho jaye (slide-out ke baad) */
 .detail-item.is-hidden .ring-fill {
     stroke-dasharray: 0 100;
     transition: stroke-dasharray 0s linear 1s;   /* 1s ruk kar, jab card dikhna band ho jaye */
@@ -508,7 +505,7 @@ fill: none;
     transition: none;
 }
 
-/* Beech mein aaya: slide ke beech se ring bharna shuru */
+
 .detail-item.is-active .ring-fill {
     transition: stroke-dasharray 1.2s ease 0.6s, stroke 0.3s ease;
 }

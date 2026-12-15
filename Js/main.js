@@ -12,12 +12,11 @@ import {
 
 import {
     displayCurrentWeather, getWeatherCondition,
-    showWeatherIcon, showForecast, showsearchResult, animateWeatherText, animateCard, animateForecast
+    showWeatherIcon, showForecast, showsearchResult, animateWeatherText, animateForecast
 } from "./weather.js";
 
-
 import "./theme.js";
-
+import "./carousel.js";
 import "./effects.js";
 
 let retryAction = null; 
@@ -28,7 +27,6 @@ async function  handleCitySelection(place) {
     try{
         const forecastdata = await getForecastData(place.latitude, place.longitude);
                     displayCurrentWeather(forecastdata);
-                    animateCard();
                     animateWeatherText();
                     showForecast(forecastdata);
                     animateForecast();
@@ -67,7 +65,6 @@ async function loadLocationWeather(latitude, longitude){
         longitude
        );           
     displayCurrentWeather(locationData);
-    animateCard();
     animateWeatherText();
     showForecast(locationData);
     animateForecast();

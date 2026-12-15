@@ -357,28 +357,39 @@ body {
 /* ----- Status tiles (2x2 glass) ----- */
 
 .details-list {
-    display: grid;
-    grid-template-columns: repeat(2, 140px);
-    gap: 0.25rem;
+    position: relative;
+    display: block;
+    width: 260px;            /* 👈 left + beech + right ke liye jagah */
+    height: 110px;
+    margin: 0 1.5rem;        /* 👈 kone se door khiskane ke liye */
 }
 .detail-item {
-    position: relative;
+    position: absolute;
+    top: 5;
+    left: 50%;
+    width: 130px;              /* beech wale card ki width */
+    height: 90%;
+    margin-left: -55px;        /* width ka aadha, card ko center karta hai */
+    opacity: 0;
+    transform: translateX(0) scale(0.5);
     isolation: isolate;
     display: grid;
     place-items: center;
     align-content: center;
     gap: 0.45rem;
-    width: 135px;
-    height:105px;
     padding: 0.5rem;
-    border-radius: 10px;
+    border-radius: 16px;
     background: rgba(255, 255, 255, 0.10);
     border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow:
         0 6px 14px rgba(0, 0, 0, 0.10),
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
-
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+ transition:
+    transform 1s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 1s ease,
+    filter 1s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 .detail-item:hover {
     border-color: var(--accent);
@@ -448,20 +459,90 @@ fill: none;
     color: var(--color-muted);
 }
 
-.detail-item.animate-card {
+
+.detail-item.is-active {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: none;
+    z-index: 3;
+}
+
+/* Aane wala: poora right mein, ekdam chhota */
+.detail-item.is-right {
+    opacity: 0.6;
+    transform: translateX(97px) scale(0.4);
+    filter: blur(1px);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Jaa chuka: poora left mein, ekdam chhota */
+.detail-item.is-left {
+    opacity: 0.6;
+    transform: translateX(-97px) scale(0.4);
+    filter: blur(1px);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Chautha card: beech ke peeche chhupa */
+.detail-item.is-hidden {
     opacity: 0;
-    transform: translateY(15px);
-    animation: animateCard 0.9s ease forwards;
+    transform: translateX(0) scale(0.4);
+    filter: blur(2px);
+    z-index: 0;
+    pointer-events: none;
+}
+/* File: style.css */
+/* Section 6 mein, ".detail-item:hover .ring-fill" block ke BAAD ye ADD karo: */
+
+/* Chhupa hua card: ring chupke se khaali ho jaye (slide-out ke baad) */
+.detail-item.is-hidden .ring-fill {
+    stroke-dasharray: 0 100;
+    transition: stroke-dasharray 0s linear 1s;   /* 1s ruk kar, jab card dikhna band ho jaye */
 }
 
-.detail-item.animate-card:nth-child(1) { animation-delay: 0.2s; }
-.detail-item.animate-card:nth-child(2) { animation-delay: 0.4s; }
-.detail-item.animate-card:nth-child(3) { animation-delay: 0.6s; }
-.detail-item.animate-card:nth-child(4) { animation-delay: 0.8s; }
-
-@keyframes animateCard {
-    to { opacity: 1; transform: translateY(0); }
+/* Aane wala card (right): ring khaali */
+.detail-item.is-right .ring-fill {
+    stroke-dasharray: 0 100;
+    transition: none;
 }
+
+/* Beech mein aaya: slide ke beech se ring bharna shuru */
+.detail-item.is-active .ring-fill {
+    transition: stroke-dasharray 1.2s ease 0.6s, stroke 0.3s ease;
+}
+
+/* ----- Dots ----- */
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 0.8rem;
+}
+
+.carousel-dot {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    background: color-mix(in srgb, var(--color-text) 30%, transparent);
+    transition: width 0.4s ease, background 0.4s ease;
+}
+
+.carousel-dot.is-active {
+    width: 20px;
+    background: var(--accent);
+}
+
+.carousel-dot:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
 
 /* ----- Select area ----- */
 
@@ -1643,12 +1724,18 @@ body.dark-theme .overlay-search-input::placeholder {
         animation: none;
     }
 
-    .detail-item.animate-card {
-        opacity: 1;
-        transform: none;
+   @media (prefers-reduced-motion: reduce) {
+    .weather-icon,
+    .location-error > i {
         animation: none;
     }
 
+    .forecast-day.animate-forecast > *,
+    .weather-info.show-text .weather-main-info,
+    .weather-info.show-text .temp-info > * {
+        animation: none;
+    }
+}
     .forecast-day.animate-forecast > *,
     .weather-info.show-text .weather-main-info,
     .weather-info.show-text .temp-info > * {

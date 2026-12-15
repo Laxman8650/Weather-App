@@ -1,4 +1,4 @@
-import { feelsLike, highTemp, lowTemp, tempNumber, weatherCondition, currentWeatherIcon, humidity, windSpeed, uvIndex, pressure, cityName, forecastDays, searchResult, currentWeather, tempInfo, weatherInfo, cardAnimate} from "./dom.js";
+import { feelsLike, highTemp, lowTemp, tempNumber, weatherCondition, currentWeatherIcon, humidity, windSpeed, uvIndex, pressure, cityName, forecastDays, searchResult, currentWeather, tempInfo, weatherInfo} from "./dom.js";
 import { drawForecastWave } from "./wave.js";
 
 
@@ -241,16 +241,7 @@ export function animateWeatherText(){
     void weatherInfo.offsetWidth;
     weatherInfo.classList.add("show-text");
 }
-export function animateCard(){
-    cardAnimate.forEach(card => {
-        card.classList.remove("animate-card");
-    });
-    void cardAnimate[0].offsetWidth;
 
-    cardAnimate.forEach(card =>{
-    card.classList.add("animate-card")
-    })
-}
 export function animateForecast(){
     forecastDays.forEach(card => {
         card.classList.remove("animate-forecast");

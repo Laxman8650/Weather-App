@@ -32,3 +32,4 @@ export const locationBtn = document.getElementById("my-location");
 export const forecastChart = document.querySelector(".forecast-chart");
 export const wavePath = document.querySelector(".forecast-wave path");
 export const globeBtn = document.querySelector("#globe-btn");
+export const weatherTip = document.querySelector("#weather-tip");

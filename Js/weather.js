@@ -1,4 +1,4 @@
-import { feelsLike, highTemp, lowTemp, tempNumber, weatherCondition, currentWeatherIcon, humidity, windSpeed, uvIndex, pressure, cityName, forecastDays, searchResult, currentWeather, tempInfo, weatherInfo} from "./dom.js";
+import { feelsLike, highTemp, lowTemp, tempNumber, weatherCondition, currentWeatherIcon, humidity, windSpeed, uvIndex, pressure, cityName, forecastDays, searchResult, currentWeather, tempInfo, weatherInfo, weatherTip} from "./dom.js";
 import { drawForecastWave } from "./wave.js";
 
 
@@ -251,4 +251,70 @@ export function animateForecast(){
     forecastDays.forEach(card =>{
     card.classList.add("animate-forecast")
     })
+}
+
+function pickTip(list){
+    return list[Math.floor(Math.random() * list.length)];
+}
+
+export function showWeatherTip(forecastData){
+    const c = forecastData.current;
+    const code = normalizeCode(c.weather_code);
+    const uv = forecastData.daily.uv_index_max[0];
+    const temp = c.temperature_2m;
+    let tips;
+
+    if(code === 95){
+        tips = [
+            "Thunderstorm expected. Stay indoors if you can.",
+            "Lightning around. Avoid open areas and tall trees."
+        ];
+    }else if([51, 53, 55, 61, 63, 65].includes(code)){
+        tips = [
+            "Rain is likely. Carry an umbrella.",
+            "Wet roads ahead. Drive slowly.",
+            "A rainy day. Keep your shoes dry."
+        ];
+    }else if([71, 73, 75].includes(code)){
+        tips = [
+            "Snowfall expected. Dress warm and drive carefully.",
+            "Snow outside. Roads may be slippery."
+        ];
+    }else if(code === 45 || code === 48){
+        tips = [
+            "Fog outside. Drive slowly with low beams on.",
+            "Low visibility today. Take it easy on the road."
+        ];
+    }else if(c.is_day === 1 && uv >= 8){
+        tips = [
+            "UV is very high. Wear sunscreen.",
+            "Strong sun today. Avoid direct sunlight at noon."
+        ];
+    }else if(temp >= 35){
+        tips = [
+            "It's hot out there. Stay hydrated.",
+            "Heat alert. Wear light cotton clothes."
+        ];
+    }else if(temp <= 10){
+        tips = [
+            "It's cold. Keep a warm layer with you.",
+            "Chilly weather. A hot drink would be nice."
+        ];
+    }else if(c.wind_speed_10m >= 30){
+        tips = [
+            "Strong winds today. Secure loose items.",
+            "Windy outside. Hold onto your hat."
+        ];
+    }else if(c.is_day === 0 && (code === 0 || code === 1)){
+        tips = [
+            "Clear night sky. A good time for stargazing.",
+            "A calm, clear night. Enjoy the quiet."
+        ];
+    }else{
+        tips = [
+            "Conditions look good. Enjoy your day.",
+            "Pleasant weather. A good time to step outside."
+        ];
+    }
+  weatherTip.innerHTML =`<span class="q">\u201C</span>${pickTip(tips)}<span class="q">\u201D</span>`;
 }

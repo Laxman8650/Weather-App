@@ -33,3 +33,6 @@ export const forecastChart = document.querySelector(".forecast-chart");
 export const wavePath = document.querySelector(".forecast-wave path");
 export const globeBtn = document.querySelector("#globe-btn");
 export const weatherTip = document.querySelector("#weather-tip");
+export const clockTime = document.querySelector("#clock-time");
+export const clockAmPm = document.querySelector("#clock-ampm");
+export const clockDay = document.querySelector("#clock-day");

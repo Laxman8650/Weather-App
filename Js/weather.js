@@ -1,4 +1,4 @@
-import { feelsLike, highTemp, lowTemp, tempNumber, weatherCondition, currentWeatherIcon, humidity, windSpeed, uvIndex, pressure, cityName, forecastDays, searchResult, currentWeather, tempInfo, weatherInfo, weatherTip} from "./dom.js";
+import { feelsLike, highTemp, lowTemp, tempNumber, weatherCondition, currentWeatherIcon, humidity, windSpeed, uvIndex, pressure, cityName, forecastDays, searchResult, currentWeather, tempInfo, weatherInfo, weatherTip, clockTime, clockAmPm, clockDay} from "./dom.js";
 import { drawForecastWave } from "./wave.js";
 
 
@@ -317,4 +317,29 @@ export function showWeatherTip(forecastData){
         ];
     }
   weatherTip.innerHTML =`<span class="q">\u201C</span>${pickTip(tips)}<span class="q">\u201D</span>`;
+}
+let clockTimer = null;
+
+export function startClock(timeZone){
+    clearInterval(clockTimer);
+
+    const timeFmt = new Intl.DateTimeFormat("en-US", {
+        timeZone, hour: "numeric", minute: "2-digit", hour12: true
+    });
+    const dayFmt = new Intl.DateTimeFormat("en-US", {
+        timeZone, weekday: "long"
+    });
+
+    function tick(){
+        const now = new Date();
+        const parts = timeFmt.formatToParts(now);
+        const get = (type) => parts.find(p => p.type === type)?.value;
+
+        clockTime.textContent = `${get("hour")}:${get("minute")}`;
+        clockAmPm.textContent = get("dayPeriod");
+        clockDay.textContent  = dayFmt.format(now);
+    }
+
+    tick();
+    clockTimer = setInterval(tick, 1000);
 }

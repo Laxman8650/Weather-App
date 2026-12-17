@@ -59,43 +59,51 @@
         <!-- App frame: the weather photo is set on this element by JS -->
         <section class="current-weather earth">
           <!-- ============ LEFT SIDEBAR ============ -->
-          <aside class="sidebar">
-            <div class="logo-text">
-              <i class="fa-solid fa-cloud-sun"></i>
-              <span>Atmos</span>
-            </div>
-            <div class="side-block">
-              <h2 class="side-label">Select Area</h2>
-              <div class="area-card">
-                <div class="globe-wrap">
-                  <button
-                    type="button"
-                    class="globe"
-                    id="globe-btn"
-                    aria-label="Choose location"
-                  >
-                    <i class="fa-solid fa-location-dot globe-pin"></i>
-                    <i class="fa-solid fa-location-dot globe-pin pin-2"></i>
-                    <!-- naya -->
-                  </button>
-                </div>
-                <div class="allow-location">
-                  <i class="fa-solid fa-location-crosshairs"></i>
-                  <button type="button" id="my-location" class="my-location">
-                    Allow Location
-                  </button>
-                </div>
-                <p class="area-hint">
-                  Use your location, or search any city from the top right.
-                </p>
+          <div class="left-col">
+            <aside class="sidebar">
+              <div class="logo-text">
+                <i class="fa-solid fa-cloud-sun"></i>
+                <span>Atmos</span>
               </div>
-              <div class="area-pill">
-                <i class="fa-solid fa-location-dot"></i>
-                <h3 id="city-name">City Name</h3>
+              <div class="side-block">
+                <h2 class="side-label">Select Area</h2>
+                <div class="area-card">
+                  <div class="globe-wrap">
+                    <button
+                      type="button"
+                      class="globe"
+                      id="globe-btn"
+                      aria-label="Choose location"
+                    >
+                      <i class="fa-solid fa-location-dot globe-pin"></i>
+                      <i class="fa-solid fa-location-dot globe-pin pin-2"></i>
+                      <!-- naya -->
+                    </button>
+                  </div>
+                  <div class="allow-location">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    <button type="button" id="my-location" class="my-location">
+                      Allow Location
+                    </button>
+                  </div>
+                  <p class="area-hint">
+                    Use your location, or search any city from the top right.
+                  </p>
+                </div>
+                <div class="area-pill">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <h3 id="city-name">City Name</h3>
+                </div>
               </div>
+            </aside>
+            <div class="clock-card">
+              <p class="clock-time">
+                <span id="clock-time">--:--</span>
+                <small id="clock-ampm">AM</small>
+              </p>
+              <p class="clock-day" id="clock-day">Local time</p>
             </div>
-          </aside>
-
+          </div>
           <!-- ============ MAIN STAGE ============ -->
           <div class="stage">
             <!-- Top bar -->

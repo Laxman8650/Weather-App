@@ -38,8 +38,8 @@
     --on-accent: #14201A;
 
     /* Accent (weather classes override these) */
-    --accent: #FFB300;
-    --accent-gradient: linear-gradient(135deg, #FFF59D 0%, #FFC107 55%, #FFA000 100%);
+    --accent: #C99700;
+   --accent-gradient: linear-gradient(135deg, #F8A93C 0%, #F99A2E 55%, #FB8426 100%);
     --tint: rgba(127, 176, 105, 0.18);
     --accent-glow: color-mix(in srgb, var(--accent) 45%, transparent);
 
@@ -209,9 +209,10 @@ body {
 
 .theme-toggle > i {
     font-size: 1.1rem;
-    color: var(--on-accent);
 }
-
+body:not(.dark-theme) .theme-toggle > i {
+    color: #FFFFFF;
+}
 .theme-toggle:hover {
     transform: translateY(-2px);
     box-shadow: 0 0 16px var(--accent-glow);
@@ -223,8 +224,52 @@ body {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
+body:not(.dark-theme) .theme-toggle,
+body:not(.dark-theme) .sidebar .area-card .my-location {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--accent-gradient);
+    background-origin: border-box;
+    color: #FFFFFF;
+    text-shadow: 0 1px 2px rgba(150, 70, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow:
+        0 8px 20px rgba(249, 154, 46, 0.40),            /* bahar ka glow */
+        0 0 18px rgba(249, 154, 46, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),        /* upar ki chamak */
+        inset 0 0 14px rgba(255, 255, 255, 0.18);       /* andar ka halka white glow */
+}
 
+/* Color ke upar halka white haze (text ke neeche rahega) */
+body:not(.dark-theme) .theme-toggle::after,
+body:not(.dark-theme) .sidebar .area-card .my-location::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+        120% 150% at 20% 0%,
+        rgba(255, 255, 255, 0.1),
+        rgba(255, 255, 255, 0) 60%
+    );
+    filter: blur(4px);
+    pointer-events: none;
+}
 
+body:not(.dark-theme) .theme-toggle:hover,
+body:not(.dark-theme) .sidebar .area-card .my-location:hover:not(:disabled) {
+    background: var(--accent-gradient);
+    background-origin: border-box;
+    filter: brightness(1.06);
+    border-color: rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 10px 24px rgba(249, 154, 46, 0.55),
+        0 0 24px rgba(249, 154, 46, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 0 18px rgba(255, 255, 255, 0.28);
+}
 /* =========================================
    5. APP FRAME + WEATHER PHOTOS
    One big frame: sidebar | stage.
@@ -1913,5 +1958,79 @@ body.dark-theme .detail-item:hover .ring-fill {
     .weather-info.show-text .weather-main-info,
     .weather-info.show-text .temp-info > * {
         animation: none;
+    }
+}
+/* File: style.css */
+/* Sabse end mein (Section 15 ke baad) ye poora block ADD karo */
+
+/* =========================================
+   16. PAGE LOAD ANIMATION
+========================================= */
+
+@keyframes enterUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes enterDown {
+    from { opacity: 0; transform: translateY(-24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes enterLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes enterRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* "backwards" ka matlab: sirf delay ke time start state dikhega,
+   animation ke baad normal CSS wapas aa jayegi (hover/transition kharab nahi honge) */
+
+.sidebar,
+.clock-card {
+    animation: enterLeft 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.clock-card { animation-delay: 0.15s; }
+
+.header {
+    animation: enterDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
+}
+
+.weather-info {
+    animation: enterUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s backwards;
+}
+
+.status-block {
+    animation: enterRight 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards;
+}
+
+.forecast {
+    animation: enterUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s backwards;
+}
+
+.footer {
+    animation: enterUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s backwards;
+}
+
+/* Jinko motion pasand nahi (accessibility) */
+@keyframes fadeOnly {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .clock-card,
+    .header,
+    .weather-info,
+    .status-block,
+    .forecast,
+    .footer {
+        animation: fadeOnly 0.8s ease backwards;
     }
 }

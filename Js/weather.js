@@ -318,8 +318,9 @@ export function showWeatherTip(forecastData){
     }
   weatherTip.innerHTML =`<span class="q">\u201C</span>${pickTip(tips)}<span class="q">\u201D</span>`;
 }
-let clockTimer = null;
 
+
+let clockTimer = null;
 export function startClock(timeZone){
     clearInterval(clockTimer);
 

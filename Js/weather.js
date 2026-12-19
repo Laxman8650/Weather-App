@@ -237,9 +237,9 @@ currentWeather.classList.remove("earth", "night", "sunny", "partly-cloud", "clou
 }
 
 export function animateWeatherText(){
-    weatherInfo.classList.remove("show-text");
-    void weatherInfo.offsetWidth;
-    weatherInfo.classList.add("show-text");
+    currentWeather.classList.remove("data-in");
+    void currentWeather.offsetWidth;   // animation restart ke liye
+    currentWeather.classList.add("data-in");
 }
 
 export function animateForecast(){

@@ -879,6 +879,8 @@ body .sidebar .area-card .my-location::before {
     min-width: 0;
     padding-top: 0.25rem;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+     overflow: clip;
+    overflow-clip-margin: 24px; 
 }
 
 .header {
@@ -1025,15 +1027,6 @@ body .sidebar .area-card .my-location::before {
     scale: 1.34;
 }
 
-.weather-info.show-text .weather-main-info > *,
-.weather-info.show-text .temp-info > * {
-    animation: textReveal 0.8s ease both;
-}
-
-@keyframes textReveal {
-    from { opacity: 0; transform: translateX(-25px); }
-    to   { opacity: 1; transform: translateX(0); }
-}
 
 
 /* =========================================
@@ -1219,21 +1212,6 @@ body .sidebar .area-card .my-location::before {
 .forecast-day:first-child .max-temp {
     font-weight: 400;
     color: #FFFFFF;
-}
-
-.forecast-day.animate-forecast > * {
-    animation: forecastPop 0.55s ease both;
-}
-
-.forecast-day.animate-forecast:nth-child(1) > * { animation-delay: 0.2s; }
-.forecast-day.animate-forecast:nth-child(2) > * { animation-delay: 0.35s; }
-.forecast-day.animate-forecast:nth-child(3) > * { animation-delay: 0.5s; }
-.forecast-day.animate-forecast:nth-child(4) > * { animation-delay: 0.65s; }
-.forecast-day.animate-forecast:nth-child(5) > * { animation-delay: 0.8s; }
-
-@keyframes forecastPop {
-    from { opacity: 0; transform: scale(0.88); }
-    to   { opacity: 1; transform: scale(1); }
 }
 
 
@@ -1930,36 +1908,7 @@ body.dark-theme .detail-item:hover .ring-fill {
     }
 }
 
-
-
-/* =========================================
-   15. REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-    .weather-icon,
-    .location-error > i {
-        animation: none;
-    }
-
-   @media (prefers-reduced-motion: reduce) {
-    .weather-icon,
-    .location-error > i {
-        animation: none;
-    }
-
-    .forecast-day.animate-forecast > *,
-    .weather-info.show-text .weather-main-info,
-    .weather-info.show-text .temp-info > * {
-        animation: none;
-    }
-}
-    .forecast-day.animate-forecast > *,
-    .weather-info.show-text .weather-main-info,
-    .weather-info.show-text .temp-info > * {
-        animation: none;
-    }
-}
+/* Section - 16 */
 
 :root { --m: 1; }   /* 1 = movement ON, 0 = sirf fade */
 
@@ -2014,6 +1963,7 @@ body.dark-theme .detail-item:hover .ring-fill {
 .high-low p:nth-child(1) { --ry: 14px; --d: 1.15s; }
 .high-low p:nth-child(2) { --ry: 14px; --d: 1.25s; }
 .high-low p:nth-child(3) { --ry: 14px; --d: 1.35s; }
+
 .clock-card,
 #clock-time,
 #clock-ampm,
@@ -2041,5 +1991,107 @@ body.dark-theme .detail-item:hover .ring-fill {
 
 /* ----- Reduced motion: slide band, lekin fade-in + delay chalta rahega ----- */
 @media (prefers-reduced-motion: reduce) {
-    :root { --m: 0; }
+    :root { --m: 1; }
 }
+
+/* =========================================
+   17. DATA LOAD ANIMATION
+   dataFade  = page-load jaisi (fade + --rx/--ry direction)
+   dataSlide = left se slide (--dx)
+   --dd      = us element ka extra delay
+========================================= */
+
+@keyframes dataFade {
+    from {
+        opacity: 0;
+        translate: calc(var(--rx, 0px) * var(--m)) calc(var(--ry, 24px) * var(--m));
+    }
+}
+
+@keyframes dataSlide {
+    from { transform: translateX(var(--dx, -40px)); }
+}
+
+@keyframes waveDraw {
+    from { clip-path: inset(-20px 100% -20px 0); }
+    to   { clip-path: inset(-20px -20px -20px 0); }
+}
+
+/* Dono animation ek saath */
+.current-weather.data-in .area-pill,
+.current-weather.data-in .current-temp,
+.current-weather.data-in .weather-icon,
+.current-weather.data-in .weather-condition,
+.current-weather.data-in .high-low p,
+.current-weather.data-in .status-block,
+.current-weather.data-in .weather-tip,
+.current-weather.data-in .forecast-day {
+    animation:
+        dataFade  0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(0.3s + var(--dd, 0s)) backwards,
+        dataSlide 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.3s + var(--dd, 0s)) backwards;
+}
+
+/* header-info par desktop mein pehle se transform hai, isliye sirf dataFade */
+.current-weather.data-in .header-info {
+    animation: dataFade 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(0.3s + var(--dd, 0s)) backwards;
+}
+
+/* Status block page-load mein right se aata hai (--rx: 40px).
+   Left slide ke saath takraye nahi, isliye yahan --rx hata do */
+.current-weather.data-in .status-block { --rx: 0px; }
+
+/* Temp aur condition thoda zyada door se */
+.current-weather.data-in .current-temp,
+.current-weather.data-in .weather-condition {
+    --dx: -60px;
+}
+
+/* ----- Order: city -> hero -> status -> forecast -> tip ----- */
+.current-weather.data-in .header-info               { --dd: 0s; }
+.current-weather.data-in .area-pill                 { --dd: 0.08s; }
+
+.current-weather.data-in .current-temp              { --dd: 0.15s; }
+.current-weather.data-in .weather-icon              { --dd: 0.27s; }
+.current-weather.data-in .weather-condition         { --dd: 0.39s; }
+.current-weather.data-in .high-low p:nth-child(1)   { --dd: 0.51s; }
+.current-weather.data-in .high-low p:nth-child(2)   { --dd: 0.61s; }
+.current-weather.data-in .high-low p:nth-child(3)   { --dd: 0.71s; }
+
+.current-weather.data-in .status-block              { --dd: 0.45s; }
+
+.current-weather.data-in .forecast-day:nth-child(1) { --dd: 0.80s; }
+.current-weather.data-in .forecast-day:nth-child(2) { --dd: 0.92s; }
+.current-weather.data-in .forecast-day:nth-child(3) { --dd: 1.04s; }
+.current-weather.data-in .forecast-day:nth-child(4) { --dd: 1.16s; }
+.current-weather.data-in .forecast-day:nth-child(5) { --dd: 1.28s; }
+
+.current-weather.data-in .weather-tip               { --dd: 1.45s; }
+
+/* Forecast wave line: left se right draw hogi */
+.current-weather.data-in .forecast-wave {
+    animation: waveDraw 1.1s ease-out 0.9s backwards;
+}
+@keyframes clockPopData {
+    from {
+        opacity: 0;
+        scale: calc(1 - 0.7 * var(--m));
+    }
+}
+
+.current-weather.data-in #clock-time,
+.current-weather.data-in #clock-ampm,
+.current-weather.data-in .clock-day {
+    transform-origin: center;
+    animation: clockPopData 0.7s cubic-bezier(0.34, 1.56, 0.64, 1)
+               calc(0.3s + var(--dd, 0s)) backwards;
+}
+
+/* Order: time -> AM/PM -> din */
+.current-weather.data-in #clock-time { --dd: 0.10s; }
+.current-weather.data-in #clock-ampm { --dd: 0.25s; }
+.current-weather.data-in .clock-day  { --dd: 0.40s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .current-weather.data-in .forecast-wave { animation: none; }
+}
+

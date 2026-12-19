@@ -1960,77 +1960,86 @@ body.dark-theme .detail-item:hover .ring-fill {
         animation: none;
     }
 }
-/* File: style.css */
-/* Sabse end mein (Section 15 ke baad) ye poora block ADD karo */
 
-/* =========================================
-   16. PAGE LOAD ANIMATION
-========================================= */
+:root { --m: 1; }   /* 1 = movement ON, 0 = sirf fade */
 
-@keyframes enterUp {
-    from { opacity: 0; transform: translateY(28px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes enterDown {
-    from { opacity: 0; transform: translateY(-24px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes enterLeft {
-    from { opacity: 0; transform: translateX(-40px); }
-    to   { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes enterRight {
-    from { opacity: 0; transform: translateX(40px); }
-    to   { opacity: 1; transform: translateX(0); }
-}
-
-/* "backwards" ka matlab: sirf delay ke time start state dikhega,
-   animation ke baad normal CSS wapas aa jayegi (hover/transition kharab nahi honge) */
-
-.sidebar,
-.clock-card {
-    animation: enterLeft 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-
-.clock-card { animation-delay: 0.15s; }
-
-.header {
-    animation: enterDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
-}
-
-.weather-info {
-    animation: enterUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s backwards;
-}
-
-.status-block {
-    animation: enterRight 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards;
-}
-
-.forecast {
-    animation: enterUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s backwards;
-}
-
-.footer {
-    animation: enterUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s backwards;
-}
-
-/* Jinko motion pasand nahi (accessibility) */
-@keyframes fadeOnly {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .sidebar,
-    .clock-card,
-    .header,
-    .weather-info,
-    .status-block,
-    .forecast,
-    .footer {
-        animation: fadeOnly 0.8s ease backwards;
+@keyframes reveal {
+    from {
+        opacity: 0;
+        translate: calc(var(--rx, 0px) * var(--m)) calc(var(--ry, 24px) * var(--m));
     }
+    /* "to" nahi likha: element apni normal position par khud settle hoga */
+}
+
+/* Ye sab elements same reveal animation use karte hain */
+.sidebar,
+.sidebar .logo-text,
+.sidebar .globe-wrap,
+.sidebar .allow-location,
+.sidebar .area-hint,
+.sidebar .area-pill,
+.header,
+.header-info,
+.open-search-btn,
+.theme-toggle,
+.current-temp,
+.weather-icon,
+.weather-condition,
+.high-low p,
+.status-block,
+.weather-tip,
+.forecast-day,
+.footer {
+    animation: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) backwards;
+}
+
+/* ----- 1. Sidebar (left se) ----- */
+.sidebar              { --rx: -40px; --ry: 0px; --d: 0.1s; }
+.sidebar .logo-text   { --d: 0.40s; }
+.sidebar .globe-wrap  { --d: 0.55s; }
+.sidebar .allow-location { --d: 0.70s; }
+.sidebar .area-hint   { --d: 0.80s; }
+.sidebar .area-pill   { --d: 0.90s; }
+
+/* ----- 2. Header (upar se) ----- */
+.header          { --ry: -24px; --d: 0.2s; }
+.header-info     { --ry: -12px; --d: 0.45s; }
+.open-search-btn { --ry: -12px; --d: 0.60s; }
+.theme-toggle    { --ry: -12px; --d: 0.70s; }
+
+/* ----- 3. Hero (temp -> icon -> condition -> pills) ----- */
+.current-temp       { --rx: -30px; --ry: 0px; --d: 0.70s; }
+.weather-icon       { --ry: 16px;  --d: 0.85s; }
+.weather-condition  { --rx: -30px; --ry: 0px; --d: 1.00s; }
+.high-low p:nth-child(1) { --ry: 14px; --d: 1.15s; }
+.high-low p:nth-child(2) { --ry: 14px; --d: 1.25s; }
+.high-low p:nth-child(3) { --ry: 14px; --d: 1.35s; }
+.clock-card,
+#clock-time,
+#clock-ampm,
+.clock-day {
+    animation: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) backwards;
+}
+
+.clock-card  { --rx: -30px; --ry: 0px; --d: 0.30s; }   /* 1. box pehle */
+#clock-time  { --ry: 12px; --d: 0.65s; }               /* 2. time digits */
+#clock-ampm  { --ry: 12px; --d: 0.80s; }               /* 3. AM/PM */
+.clock-day   { --ry: 12px; --d: 0.95s; }               /* 4. din ka naam */
+
+/* ----- 4. Status (right se) + tip ----- */
+.status-block { --rx: 40px; --ry: 0px; --d: 1.00s; }
+.weather-tip  { --ry: 12px; --d: 1.50s; }
+
+/* ----- 5. Forecast (ek-ek din) ----- */
+.forecast-day:nth-child(1) { --d: 1.40s; }
+.forecast-day:nth-child(2) { --d: 1.52s; }
+.forecast-day:nth-child(3) { --d: 1.64s; }
+.forecast-day:nth-child(4) { --d: 1.76s; }
+.forecast-day:nth-child(5) { --d: 1.88s; }
+
+.footer { --d: 2.10s; }
+
+/* ----- Reduced motion: slide band, lekin fade-in + delay chalta rahega ----- */
+@media (prefers-reduced-motion: reduce) {
+    :root { --m: 0; }
 }

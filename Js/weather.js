@@ -183,11 +183,13 @@ export function showsearchResult(locations, onSelect){
     searchResult.innerHTML = "";
     locations.forEach((place) => {
         const result = document.createElement("div");
-        result.textContent = [
+        const text = document.createElement("span");
+        text.textContent = [
             place.name,
             place.admin1,
             place.country
         ].filter(Boolean).join(", ");
+        result.append(text);
 
         result.addEventListener("click", ()=>{
              onSelect(place);

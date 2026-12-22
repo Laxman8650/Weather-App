@@ -3,7 +3,7 @@ import {
     searchInput, searchCloseBtn, openSearchBtn, searchOverlay,
     cityLocation, cityName, searchResult, loadingEffect,
     todayDate, closeBtn, errorModal, tryAgain,
-    errorMsg, errorTitle, locationBtn, tempInfo, globeBtn
+    errorMsg, errorTitle, locationBtn, tempInfo, globeBtn, tipBox, weatherInfo
 } from "./dom.js";
 
 import {
@@ -294,3 +294,16 @@ globeBtn.addEventListener("click", () => {
     searchOverlay.classList.add("active");
     searchInput.focus();
 });
+
+const mobileQuery = window.matchMedia("(max-width: 700px)");
+const tipHome = tipBox.parentElement;   // asli jagah (status-block)
+
+function placeTip(e) {
+    if (e.matches) {
+        weatherInfo.insertBefore(tipBox, tempInfo);   // pills se pehle
+    } else {
+        tipHome.append(tipBox);                       // desktop par wapas
+    }
+}
+
+placeTip(mobileQuery);

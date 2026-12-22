@@ -1203,7 +1203,14 @@ body .sidebar .area-card .my-location::before {
     font-weight: 400;
     color: #FFFFFF;
 }
-
+.detail-item dd,
+.high-low p,
+.forecast-temp,
+.max-temp,
+.min-temp,
+#date {
+    font-variant-numeric: tabular-nums;
+}
 
 /* =========================================
    9. FOOTER
@@ -1861,92 +1868,8 @@ body:not(.dark-theme) .search-results > div {
     color: #050806;
     font-weight: 600;
 }
-/* =========================================
-   14. RESPONSIVE
-========================================= */
 
-@media (max-width: 1000px) {
-    .current-weather {
-        grid-template-columns: 1fr;
-        min-height: 0;
-    }
-    .header-info {
-        transform: none;
-    }
-    .status-block {
-    justify-self: center;
-}
-}
-
-@media (max-width: 700px) {
-    .container {
-        width: calc(100% - 16px);
-        margin: 8px auto;
-    }
- .header {
-        grid-template-columns: 1fr auto;
-    }
-
-    .header-info {
-        grid-column: 1;
-        justify-content: flex-start;
-    }
-
-    .header-controls {
-        grid-column: 2;
-    }
-    .current-weather {
-        padding: 0.75rem;
-        border-radius: 24px;
-    }
-
-    .current-weather-content {
-        grid-template-columns: 1fr;
-    }
-
-    .weather-icon {
-        width: 80px;    
-        height: 80px;   
-        justify-self: start;
-    }
-
-    .weather-info {
-     grid-template-areas:
-        "icon"
-        "temp"
-        "cond"
-        "hl";
-    }
-
-    .temp-number {
-        font-size: 5rem;
-    }
-
-    .forecast-icon {
-        width: 36px;
-        height: 36px;
-    }
-
-    .forecast-condition,
-    .min-temp {
-        display: none;
-    }
-
-    .forecast-temp {
-        font-size: 0;        /* "/" bhi chhup jaye */
-    }
-
-    .max-temp {
-        font-size: 1.1rem;
-    }
-
-    .footer {
-        flex-direction: column;
-        text-align: center;
-    }
-}
-
-/* Section - 16 */
+/* Section - 14 */
 
 :root { --m: 1; }   /* 1 = movement ON, 0 = sirf fade */
 
@@ -2033,7 +1956,7 @@ body:not(.dark-theme) .search-results > div {
 }
 
 /* =========================================
-   17. DATA LOAD ANIMATION
+   15. DATA LOAD ANIMATION
    dataFade  = page-load jaisi (fade + --rx/--ry direction)
    dataSlide = left se slide (--dx)
    --dd      = us element ka extra delay
@@ -2133,3 +2056,336 @@ body:not(.dark-theme) .search-results > div {
     .current-weather.data-in .forecast-wave { animation: none; }
 }
 
+/* =========================================
+   16. RESPONSIVE
+========================================= */
+
+
+@media (max-width: 1000px) {
+    .current-weather {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+    .header-info {
+        transform: none;
+    }
+
+    /* Hero + status ab upar-neeche */
+    .current-weather-content {
+        grid-template-columns: 1fr;
+    }
+    .status-block {
+        max-width: 420px;
+        justify-self: center;
+    }
+
+    /* Weather pehle, sidebar baad mein, footer sabse last */
+    .stage     { order: 1; }
+    .left-col  { order: 2; }
+    .footer    { order: 3; }
+
+    /* Tablet par sidebar + clock side-by-side */
+    .left-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+/* File: style.css */
+/* FILE KE SABSE NEECHE paste karo (1000px aur 400px block ke BAAD) */
+
+@media (max-width: 700px) {
+
+    /* ---------- 1. Page + layout ---------- */
+    .container {
+        width: 100%;
+        margin: auto;
+    }
+    body:not(.dark-theme) {
+        background-color: #F5F5F5;
+    }
+    body:not(.dark-theme) .container {
+        background: transparent;
+    }
+
+    .header {
+        grid-template-columns: 2fr auto;
+    }
+    .header-info {
+        grid-column: 1;
+        justify-content: flex-start;
+        min-width: 0;
+    }
+    .header-controls {
+        grid-column: 2;
+    }
+    .location {
+        white-space: normal;
+    }
+
+    .left-col {
+        grid-template-columns: 1fr;
+    }
+    .current-weather-content {
+        grid-template-columns: 1fr;
+    }
+
+    .forecast-icon {
+        width: 36px;
+        height: 36px;
+    }
+    .forecast-condition,
+    .min-temp {
+        display: none;
+    }
+    .forecast-temp {
+        font-size: 0;
+    }
+    .max-temp {
+        font-size: 1.1rem;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* ---------- 2. Frame: photo nahi, flat color ---------- */
+    .current-weather {
+        padding: 0.75rem;
+        border-radius: 24px;
+    }
+    body .current-weather {
+        background-image: none !important;
+        background-color: #0B0E14;
+    }
+    body .current-weather::before {
+        display: none;
+    }
+
+    /* ---------- 3. Hero photo (JS class badalti hai) ---------- */
+    .current-weather.sunny        { --hero-img: url("./assets/images/sunny.jpg"); }
+    .current-weather.partly-cloud { --hero-img: url("./assets/images/partly-cloud.jpg"); }
+    .current-weather.cloudy       { --hero-img: url("./assets/images/cloudy.jpg"); }
+    .current-weather.night        { --hero-img: url("./assets/images/night.jpg"); }
+    .current-weather.thunderstorm { --hero-img: url("./assets/images/thunderstorm.jpg"); }
+    .current-weather.rainy-night  { --hero-img: url("./assets/images/rainy-night.avif"); }
+    .current-weather.drizzle      { --hero-img: url("./assets/images/moblie-image/drizzle.webp"); }
+    .current-weather.foggy        { --hero-img: url("./assets/images/moblie-image/foggy.webp"); }
+    .current-weather.rainy        { --hero-img: url("./assets/images/moblie-image/rainy.webp"); }
+    .current-weather.snow         { --hero-img: url("./assets/images/moblie-image/snow.webp"); }
+    body.dark-theme .current-weather.earth {
+        --hero-img: url("./assets/images/moblie-image/earth_n.webp");
+    }
+    body:not(.dark-theme) .current-weather.earth {
+        --hero-img: url("./assets/images/moblie-image/earth_l.webp");
+    }
+
+    /* ---------- 4. Hero card ----------
+       Row 1: icon + condition | Row 2: temp | Row 3: High/Low pills */
+    .weather-info {
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+        "temp icon"
+        "cond cond"
+        ".    ."
+        "tip  tip"
+        "hl   hl";
+        grid-template-rows: auto auto 1fr auto auto;
+        justify-content: start;
+        justify-items: start;
+        align-content: stretch;
+        align-items: center;
+        column-gap: 0.6rem;
+        row-gap: 0.6rem;
+        text-align: left;
+        min-height: 440px;
+        margin-top: 1rem;
+        padding: 4rem 1.25rem 2rem;
+        border-radius: 20px;
+        border: 1px solid #4a4a4a;
+        overflow: hidden;
+        background-color: #0B0E14;
+        background-image:
+            linear-gradient(
+                to bottom,
+                rgba(11, 14, 20, 0.25) 0%,
+                rgba(11, 14, 20, 0.2) 25%,
+                rgba(11, 14, 20, 0.6) 60%,
+                #0B0E14 90%
+            ),
+            var(--hero-img, none);
+        background-size: 100% 100%, cover;
+        background-position: center, center top;
+        background-repeat: no-repeat;
+        box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
+        --color-text: #FFFFFF;
+        --color-muted: rgba(255, 255, 255, 0.911);
+        color: #FFFFFF;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .weather-icon {
+        width: 44px;
+        height: 44px;
+        justify-self: start;
+        align-self: self-start;
+        translate: 0 0;
+    }
+    .weather-icon[src*="night1"],
+    .weather-icon[src*="cloud1"],
+    .weather-icon[src*="partly-cloudy1"] {
+        scale: 1.1;
+    }
+
+   
+    .weather-condition {
+        justify-self: start;
+       padding-left: 0.60rem;
+        margin-top: -0.7rem;         /* temp ke aur paas */
+        font-size: 1.8rem;
+        font-weight: 300;
+        text-align: left;
+    }
+    .temp-unit {
+    position: relative;
+    top: 0.2rem;
+}
+    .weather-tip {
+        grid-area: tip;
+        justify-self: start;
+        justify-content: flex-start;
+        margin-bottom: 0.4rem;
+        text-align: left;
+         --d: 1.07s;
+    }
+    .weather-tip p {
+        margin-left: 0;
+        padding-inline: 0;
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.85);
+        animation: none;      /* fade in-out band, tip card mein tika rahe */
+    }
+     .current-weather.data-in .weather-tip {
+        --dd: 0.45s;
+    }
+    .current-temp {
+        justify-self: start;
+        align-self: end;
+    }
+   
+    .temp-number {
+        font-size: 4rem;
+    }
+
+    .high-low {
+        justify-self: start;         /* pills bhi left */
+        justify-content: flex-start;
+        margin-left: 0;
+    }
+
+    /* ---------- 5. Light mode: frame white, text dark ---------- */
+    body:not(.dark-theme) .current-weather {
+        background-color: #FFFFFF !important;
+        --color-text: #111111 !important;
+        --color-muted: #555555 !important;
+        color: #111111;
+    }
+    body:not(.dark-theme) .current-weather .stage {
+        text-shadow: none;
+    }
+    body:not(.dark-theme) .current-weather.earth .weather-info {
+        background-image:
+            linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),   /* pehle 0.4 */
+            linear-gradient(
+                to bottom,
+                rgba(11, 14, 20, 0.35) 0%,
+                rgba(11, 14, 20, 0) 25%,
+                rgba(11, 14, 20, 0.6) 60%,
+                #0B0E14 90%
+            ),
+            var(--hero-img, none);
+        background-size: 100% 100%, 100% 100%, cover;
+        background-position: center, center, center top;
+        background-repeat: no-repeat;
+    }
+    /* Hero ke andar sab kuch white hi rahe */
+    body:not(.dark-theme) .current-weather .weather-icon {
+        filter: drop-shadow(0 9px 7px rgba(0, 0, 0, 0.5)) !important;
+    }
+    body:not(.dark-theme) .current-weather .weather-info .high-low p {
+        background: rgba(255, 255, 255, 0.12) !important;
+        border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    }
+
+    /* Glass surfaces: white par halka dark tint */
+    body:not(.dark-theme) .current-weather .sidebar,
+    body:not(.dark-theme) .current-weather .detail-item,
+    body:not(.dark-theme) .current-weather .area-pill,
+    body:not(.dark-theme) .current-weather .open-search-btn,
+    body:not(.dark-theme) .footer {
+        background: rgba(17, 17, 17, 0.05) !important;
+        border: 1px solid rgba(17, 17, 17, 0.12) !important;
+        box-shadow: none !important;
+    }
+    body:not(.dark-theme) .footer {
+        color: #111111 !important;
+    }
+
+    /* Forecast */
+    body:not(.dark-theme) .current-weather .forecast-list {
+        color: #111111 !important;
+        --color-muted: #555555 !important;
+        text-shadow: none;
+    }
+    body:not(.dark-theme) .current-weather .max-temp {
+        color: rgba(17, 17, 17, 0.55) !important;
+    }
+    body:not(.dark-theme) .current-weather .forecast-day:first-child .max-temp,
+    body:not(.dark-theme) .current-weather .forecast-day:hover .max-temp,
+    body:not(.dark-theme) .current-weather .min-temp {
+        color: #111111 !important;
+    }
+
+    /* Wave line + dots dark (wave.js change nahi hua) */
+    body:not(.dark-theme) .current-weather #waveFade stop {
+        stop-color: #111111 !important;
+    }
+    body:not(.dark-theme) .current-weather .forecast-wave path {
+        filter: none !important;
+    }
+    body:not(.dark-theme) .current-weather .wave-dot {
+        background: #111111 !important;
+        box-shadow: none !important;
+    }
+    body:not(.dark-theme) .current-weather .wave-dot::before {
+        background:
+            linear-gradient(to right,  transparent, #111111, transparent) center / 100% 1px no-repeat,
+            linear-gradient(to bottom, transparent, #111111, transparent) center / 1px 100% no-repeat !important;
+    }
+    body:not(.dark-theme) .current-weather .wave-dot::after {
+        background: repeating-linear-gradient(
+            to bottom,
+            rgba(17, 17, 17, 0.6) 0 4px,
+            transparent 4px 8px
+        ) !important;
+    }
+}
+@media (max-width: 400px) {
+    body{
+         background-color: #e7ff9e;
+    }
+    .forecast-day {
+        padding: 0.2rem 0.1rem;
+    }
+    .forecast-date {
+        font-size: 0.85rem;
+    }
+    .max-temp {
+        font-size: 0.95rem;
+    }
+    .temp-number {
+        font-size: 4.2rem;
+    }
+} 

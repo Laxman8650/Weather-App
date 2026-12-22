@@ -36,3 +36,4 @@ export const weatherTip = document.querySelector("#weather-tip");
 export const clockTime = document.querySelector("#clock-time");
 export const clockAmPm = document.querySelector("#clock-ampm");
 export const clockDay = document.querySelector("#clock-day");
+export const tipBox = document.querySelector(".weather-tip");

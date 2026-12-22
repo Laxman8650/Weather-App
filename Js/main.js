@@ -3,7 +3,7 @@ import {
     searchInput, searchCloseBtn, openSearchBtn, searchOverlay,
     cityLocation, cityName, searchResult, loadingEffect,
     todayDate, closeBtn, errorModal, tryAgain,
-    errorMsg, errorTitle, locationBtn, tempInfo, globeBtn, tipBox, weatherInfo
+    errorMsg, errorTitle, locationBtn, tempInfo, globeBtn, tipBox, weatherInfo, clockCard
 } from "./dom.js";
 
 import {
@@ -296,14 +296,21 @@ globeBtn.addEventListener("click", () => {
 });
 
 const mobileQuery = window.matchMedia("(max-width: 700px)");
-const tipHome = tipBox.parentElement;   // asli jagah (status-block)
+const tipHome = tipBox.parentElement;
+const clockHome = clockCard.parentElement;
+const stage = document.querySelector(".stage");
+const heroContent = document.querySelector(".current-weather-content");
 
-function placeTip(e) {
+function placeMobileItems(e) {
     if (e.matches) {
-        weatherInfo.insertBefore(tipBox, tempInfo);   // pills se pehle
+        weatherInfo.insertBefore(tipBox, tempInfo);
+        stage.insertBefore(clockCard, heroContent); // header ke neeche, card ke upar
     } else {
-        tipHome.append(tipBox);                       // desktop par wapas
+        tipHome.append(tipBox);
+        clockHome.append(clockCard);
     }
 }
 
-placeTip(mobileQuery);
+placeMobileItems(mobileQuery);
+mobileQuery.addEventListener("change", placeMobileItems);
+startClock();

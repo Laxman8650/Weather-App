@@ -422,6 +422,9 @@ body:not(.dark-theme) .sidebar .area-card .my-location:hover:not(:disabled) {
     text-transform: uppercase;
     color: #efeeee;
 }
+.clock-date {
+    display: none;   /* desktop par date chhupi, sirf din */
+}
 .sidebar {
     display: flex;
     flex-direction: column;
@@ -2092,11 +2095,7 @@ body:not(.dark-theme) .search-results > div {
     }
 }
 
-/* File: style.css */
-/* FILE KE SABSE NEECHE paste karo (1000px aur 400px block ke BAAD) */
-
 @media (max-width: 700px) {
-
     /* ---------- 1. Page + layout ---------- */
     .container {
         width: 100%;
@@ -2153,8 +2152,8 @@ body:not(.dark-theme) .search-results > div {
 
     /* ---------- 2. Frame: photo nahi, flat color ---------- */
     .current-weather {
-        padding: 0.75rem;
-        border-radius: 24px;
+        padding: 0.78rem;
+        border-radius: 34px;
     }
     body .current-weather {
         background-image: none !important;
@@ -2200,10 +2199,10 @@ body:not(.dark-theme) .search-results > div {
         column-gap: 0.6rem;
         row-gap: 0.6rem;
         text-align: left;
-        min-height: 440px;
+        min-height: 400px;
         margin-top: 1rem;
-        padding: 4rem 1.25rem 2rem;
-        border-radius: 20px;
+        padding: 2rem 1.25rem 2rem;
+        border-radius: 22px;
         border: 1px solid #4a4a4a;
         overflow: hidden;
         background-color: #0B0E14;
@@ -2219,7 +2218,7 @@ body:not(.dark-theme) .search-results > div {
         background-size: 100% 100%, cover;
         background-position: center, center top;
         background-repeat: no-repeat;
-        box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
+        box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
         --color-text: #FFFFFF;
         --color-muted: rgba(255, 255, 255, 0.911);
         color: #FFFFFF;
@@ -2263,7 +2262,9 @@ body:not(.dark-theme) .search-results > div {
     .weather-tip p {
         margin-left: 0;
         padding-inline: 0;
-        font-size: 0.8rem;
+        font-weight: 500;
+        font-size: 0.83rem;
+        letter-spacing: 0.6px;
         color: rgba(255, 255, 255, 0.85);
         animation: none;      /* fade in-out band, tip card mein tika rahe */
     }
@@ -2284,7 +2285,39 @@ body:not(.dark-theme) .search-results > div {
         justify-content: flex-start;
         margin-left: 0;
     }
+    .stage .clock-card {
+        width: 100%;                 /* full width */
+        margin-top: 0.75rem;
+        padding: 1.25rem 1rem;
+        border-radius: 22px;
+        background: #0A0A0A;         /* Rich Black */
+        color: #F5F2EB;
+        border: 1px solid rgba(245, 242, 235, 0.12);  /* dark mode mein kinara dikhe */
+        box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+    .stage .clock-card::before { display: none; }
+    .stage .clock-card p { text-shadow: none; }
 
+    .stage #clock-time { font-size: 4rem; font-weight: 600; }
+    .stage #clock-ampm {
+        font-weight: 600;
+        color: inherit;
+    }
+    .stage .clock-day {
+        font-size: 1rem;
+        font-weight: 500;
+        color: inherit;
+        text-transform: none;
+        letter-spacing: normal;
+    }
+    .stage .clock-day { font-size: 1rem; font-weight: 500; }
+    .clock-date { display: inline; }
+
+
+    /* date ab clock mein hai, header wali chhupa do */
+    .header .current-date { display: none; }
     /* ---------- 5. Light mode: frame white, text dark ---------- */
     body:not(.dark-theme) .current-weather {
         background-color: #FFFFFF !important;

@@ -329,9 +329,8 @@ export function startClock(timeZone){
     const timeFmt = new Intl.DateTimeFormat("en-US", {
         timeZone, hour: "numeric", minute: "2-digit", hour12: true
     });
-    const dayFmt = new Intl.DateTimeFormat("en-US", {
-        timeZone, weekday: "long"
-    });
+    const dayFmt = new Intl.DateTimeFormat("en-US", { timeZone, weekday: "long" });
+    const dateFmt = new Intl.DateTimeFormat("en-US", { timeZone, month: "short", day: "numeric" });
 
     function tick(){
         const now = new Date();
@@ -340,7 +339,7 @@ export function startClock(timeZone){
 
         clockTime.textContent = `${get("hour")}:${get("minute")}`;
         clockAmPm.textContent = get("dayPeriod");
-        clockDay.textContent  = dayFmt.format(now);
+        clockDay.innerHTML = `${dayFmt.format(now)}<span class="clock-date"> | ${dateFmt.format(now)}</span>`;
     }
 
     tick();

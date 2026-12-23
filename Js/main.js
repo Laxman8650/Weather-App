@@ -302,15 +302,31 @@ const clockHome = clockCard.parentElement;
 const stage = document.querySelector(".stage");
 const heroContent = document.querySelector(".current-weather-content");
 
+const allowBox = document.querySelector(".allow-location");
+const areaHint = document.querySelector(".area-hint");
+const headerControls = document.querySelector(".header-controls");
+const mobileActions = document.createElement("div");
+mobileActions.className = "mobile-actions";
+
 function placeMobileItems(e) {
     if (e.matches) {
         weatherInfo.insertBefore(tipBox, tempInfo);
-        stage.insertBefore(clockCard, heroContent); // header ke neeche, card ke upar
+        stage.insertBefore(mobileActions, heroContent);
+        mobileActions.append(allowBox, openSearchBtn);
+        stage.insertBefore(clockCard, heroContent);
     } else {
         tipHome.append(tipBox);
         clockHome.append(clockCard);
+        areaHint.before(allowBox);
+        headerControls.prepend(openSearchBtn);
+        mobileActions.remove();
     }
 }
+
+// city aate hi "Atmos" ki jagah city name
+new MutationObserver(() => {
+    document.querySelector(".header").classList.add("has-city");
+}).observe(cityLocation, { childList: true });
 
 placeMobileItems(mobileQuery);
 mobileQuery.addEventListener("change", placeMobileItems);

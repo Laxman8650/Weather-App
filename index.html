@@ -7,9 +7,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Space+Grotesk:wght@300..700&display=swap"
       rel="stylesheet"
     />
+
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -109,6 +110,13 @@
             <!-- Top bar -->
             <header class="header">
               <div class="header-info">
+                <div class="mobile-brand">
+                  <span class="brand-text">
+                    <span class="brand-a">A</span>t<span class="brand-mos"
+                      >mos<i class="fa-solid fa-cloud"></i
+                    ></span>
+                  </span>
+                </div>
                 <div class="location" id="location">
                   <i class="fa-solid fa-location-dot"></i>
                   <span id="city-location">City Name</span>
@@ -127,15 +135,16 @@
                 >
                   <i class="fa-solid fa-magnifying-glass"></i>
                 </button>
-                <button
-                  type="button"
-                  class="theme-toggle"
-                  id="theme-toggle"
-                  aria-label="Toggle dark mode"
-                >
-                  <i class="fa-solid fa-moon"></i>
-                  <span></span>
-                </button>
+                <div class="theme-switch">
+                  <button
+                    type="button"
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    aria-label="Toggle dark mode"
+                  >
+                    <i class="fa-solid fa-moon"></i>
+                  </button>
+                </div>
               </div>
             </header>
 

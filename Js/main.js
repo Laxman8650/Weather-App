@@ -18,6 +18,7 @@ import {
 import "./theme.js";
 import "./carousel.js";
 import "./effects.js";
+import "./stack.js";
 
 let retryAction = null; 
 async function  handleCitySelection(place) {

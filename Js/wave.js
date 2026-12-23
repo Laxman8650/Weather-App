@@ -53,4 +53,11 @@ export function drawForecastWave(maxTemps) {
   });
 
   forecastChart.classList.add("has-data");
+   wavePath.closest(".forecast-wave").animate(
+    [
+      { clipPath: "inset(-20px 100% -20px 0)" },   // poori chhupi
+      { clipPath: "inset(-20px -20px -20px 0)" },  // poori dikhi
+    ],
+    { duration: 1200, delay: 1100, easing: "ease-out", fill: "backwards" }
+  );
 }

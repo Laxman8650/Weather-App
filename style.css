@@ -1117,11 +1117,13 @@ body .sidebar .area-card .my-location::before {
     inset: -24px;
     pointer-events: none;
     background:
-        linear-gradient(to right,  transparent, #fff, transparent) center / 100% 1px no-repeat,
+        linear-gradient(to right,  transparent, #fff 30%, #fff 70%, transparent) center / 100% 1px no-repeat,
         linear-gradient(to bottom, transparent, #fff, transparent) center / 1px 100% no-repeat;
     opacity: var(--on);
     transition: opacity 0.25s;
+    display: none; 
 }
+
 
 /* patli tooti hui vertical line */
 .wave-dot::after {
@@ -2400,9 +2402,27 @@ body:not(.dark-theme) .search-results > div {
     height: 100%;
     width: calc(var(--p, 0) * 1%);
     border-radius: inherit;
-    background: #03c0f5;                     /* bhara hua hissa */
+    background: #00f0ff;                     /* bhara hua hissa */
     transition: width 1s ease;
 }
+   .stage .forecast {
+        width: 100%;
+        margin-top: 0;
+        padding: 1.25rem 0.5rem;
+        border-radius: 22px;
+        background: #0A0A0A;
+        border: 1px solid rgba(245, 242, 235, 0.12);
+       box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+        overflow: hidden;
+        color: #FFFFFF;
+        --color-muted: rgba(255, 255, 255, 0.7);
+        text-shadow: none;
+    }
+    .forecast-date {
+        color: #00f0ff;
+    }
+    .forecast-chart { --wave-top: 70px; }
+    .forecast-list  { min-height: 170px; }
 
     /* date ab clock mein hai, header wali chhupa do */
     .header .current-date { display: none; }
@@ -2455,39 +2475,31 @@ body:not(.dark-theme) .search-results > div {
 
     /* Forecast */
     body:not(.dark-theme) .current-weather .forecast-list {
-        color: #111111 !important;
-        --color-muted: #555555 !important;
-        text-shadow: none;
+        color: #FFFFFF !important;
     }
     body:not(.dark-theme) .current-weather .max-temp {
-        color: rgba(17, 17, 17, 0.55) !important;
+        color: rgba(255, 255, 255, 0.7) !important;
     }
     body:not(.dark-theme) .current-weather .forecast-day:first-child .max-temp,
-    body:not(.dark-theme) .current-weather .forecast-day:hover .max-temp,
-    body:not(.dark-theme) .current-weather .min-temp {
-        color: #111111 !important;
+    body:not(.dark-theme) .current-weather .forecast-day:hover .max-temp {
+        color: #FFFFFF !important;
     }
-
-    /* Wave line + dots dark (wave.js change nahi hua) */
     body:not(.dark-theme) .current-weather #waveFade stop {
-        stop-color: #111111 !important;
-    }
-    body:not(.dark-theme) .current-weather .forecast-wave path {
-        filter: none !important;
+        stop-color: #FFFFFF !important;
     }
     body:not(.dark-theme) .current-weather .wave-dot {
-        background: #111111 !important;
+        background: #FFFFFF !important;
         box-shadow: none !important;
     }
     body:not(.dark-theme) .current-weather .wave-dot::before {
         background:
-            linear-gradient(to right,  transparent, #111111, transparent) center / 100% 1px no-repeat,
-            linear-gradient(to bottom, transparent, #111111, transparent) center / 1px 100% no-repeat !important;
+            linear-gradient(to right,  transparent, #FFFFFF 15%, #FFFFFF 85%, transparent) center / 100% 1.5px no-repeat,
+            linear-gradient(to bottom, transparent, #FFFFFF, transparent) center / 1.5px 100% no-repeat !important;
     }
     body:not(.dark-theme) .current-weather .wave-dot::after {
         background: repeating-linear-gradient(
             to bottom,
-            rgba(17, 17, 17, 0.6) 0 4px,
+            rgba(255, 255, 255, 0.7) 0 4px,
             transparent 4px 8px
         ) !important;
     }

@@ -697,6 +697,9 @@ fill: none;
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
+.stack-cards {
+    display: none;   /* desktop par stack cards chhupe */
+}
 /* File: style.css */
 .weather-tip {
     width: 100%;
@@ -1902,6 +1905,7 @@ body:not(.dark-theme) .search-results > div {
 .status-block,
 .weather-tip,
 .forecast-day,
+.stack-cards,
 .footer {
     animation: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) backwards;
 }
@@ -1943,6 +1947,7 @@ body:not(.dark-theme) .search-results > div {
 /* ----- 4. Status (right se) + tip ----- */
 .status-block { --rx: 40px; --ry: 0px; --d: 1.00s; }
 .weather-tip  { --ry: 12px; --d: 1.50s; }
+.stack-cards { --d: 1s; }
 
 /* ----- 5. Forecast (ek-ek din) ----- */
 .forecast-day:nth-child(1) { --d: 1.40s; }
@@ -1980,7 +1985,9 @@ body:not(.dark-theme) .search-results > div {
     from { clip-path: inset(-20px 100% -20px 0); }
     to   { clip-path: inset(-20px -20px -20px 0); }
 }
-
+@keyframes barFill {
+    from { width: 0; }
+}
 /* Dono animation ek saath */
 .current-weather.data-in .area-pill,
 .current-weather.data-in .current-temp,
@@ -1989,6 +1996,7 @@ body:not(.dark-theme) .search-results > div {
 .current-weather.data-in .high-low p,
 .current-weather.data-in .status-block,
 .current-weather.data-in .weather-tip,
+.current-weather.data-in .stack-cards,
 .current-weather.data-in .forecast-day {
     animation:
         dataFade  0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(0.3s + var(--dd, 0s)) backwards,
@@ -2003,7 +2011,11 @@ body:not(.dark-theme) .search-results > div {
 /* Status block page-load mein right se aata hai (--rx: 40px).
    Left slide ke saath takraye nahi, isliye yahan --rx hata do */
 .current-weather.data-in .status-block { --rx: 0px; }
+.current-weather.data-in .stack-cards { --dd: 0.45s; }
 
+.current-weather.data-in .stack-card .bar::after {
+    animation: barFill 1.2s ease 1.2s backwards;
+}
 /* Temp aur condition thoda zyada door se */
 .current-weather.data-in .current-temp,
 .current-weather.data-in .weather-condition {
@@ -2128,6 +2140,7 @@ body:not(.dark-theme) .search-results > div {
     }
     .current-weather-content {
         grid-template-columns: 1fr;
+        gap: 1rem; 
     }
 
     .forecast-icon {
@@ -2218,7 +2231,7 @@ body:not(.dark-theme) .search-results > div {
         background-size: 100% 100%, cover;
         background-position: center, center top;
         background-repeat: no-repeat;
-        box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
+       box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
         --color-text: #FFFFFF;
         --color-muted: rgba(255, 255, 255, 0.911);
         color: #FFFFFF;
@@ -2265,7 +2278,7 @@ body:not(.dark-theme) .search-results > div {
         font-weight: 500;
         font-size: 0.83rem;
         letter-spacing: 0.6px;
-        color: rgba(255, 255, 255, 0.85);
+        color: rgba(251, 251, 248, 0.85);
         animation: none;      /* fade in-out band, tip card mein tika rahe */
     }
      .current-weather.data-in .weather-tip {
@@ -2290,8 +2303,8 @@ body:not(.dark-theme) .search-results > div {
         margin-top: 0.75rem;
         padding: 1.25rem 1rem;
         border-radius: 22px;
-        background: #0A0A0A;         /* Rich Black */
-        color: #F5F2EB;
+        background: #0A0A0A; 
+        color: #EBCAA9;        /* Rich Black */
         border: 1px solid rgba(245, 242, 235, 0.12);  /* dark mode mein kinara dikhe */
         box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
         backdrop-filter: none;
@@ -2309,12 +2322,87 @@ body:not(.dark-theme) .search-results > div {
         font-size: 1rem;
         font-weight: 500;
         color: inherit;
+        color: #F5F2EB;
         text-transform: none;
         letter-spacing: normal;
     }
     .stage .clock-day { font-size: 1rem; font-weight: 500; }
     .clock-date { display: inline; }
+   
+    .status-block { 
+        margin-top: 0;
+        animation: none !important; 
+    }
+    .status-block .weather-details,
+    .status-block .carousel-dots { display: none !important; }
 
+    
+    .stack-cards {
+        display: block;
+        position: relative;
+        height: 130px;
+        text-shadow: none;
+    }
+
+    .stack-card {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 100px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.6rem;
+        padding: 0 1.25rem;
+        border-radius: 18px;
+        background: #242424;             /* peeche wala card */
+        color: #F5F2EB;
+        border: 1px solid rgba(245, 242, 235, 0.15);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+        transform: translateY(24px) scale(0.92);
+        z-index: 1;
+        cursor: pointer;
+        user-select: none;
+        touch-action: pan-y;             /* page scroll chalta rahe */
+        transition: transform 0.4s ease, background 0.4s ease;
+        transform: translateY(24px) scale(0.91) rotate(2.5deg);
+    }
+
+    .stack-card.is-front {
+        background: #0A0A0A;             /* Rich Black */
+        transform: none;
+        z-index: 2;
+    }
+
+    .stack-card p {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr 5.5rem;  /* naam | bar | value */
+    align-items: center;
+    gap: 0.6rem;
+}
+
+    .stack-card b {
+    text-align: right;
+    white-space: nowrap;
+}
+
+   .stack-card .bar {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(245, 242, 235, 0.18);   /* khaali track */
+    overflow: hidden;
+    width: 75%;
+    justify-self: center; 
+}
+
+   .stack-card .bar::after {
+    content: "";
+    display: block;
+    height: 100%;
+    width: calc(var(--p, 0) * 1%);
+    border-radius: inherit;
+    background: #03c0f5;                     /* bhara hua hissa */
+    transition: width 1s ease;
+}
 
     /* date ab clock mein hai, header wali chhupa do */
     .header .current-date { display: none; }
@@ -2354,7 +2442,6 @@ body:not(.dark-theme) .search-results > div {
 
     /* Glass surfaces: white par halka dark tint */
     body:not(.dark-theme) .current-weather .sidebar,
-    body:not(.dark-theme) .current-weather .detail-item,
     body:not(.dark-theme) .current-weather .area-pill,
     body:not(.dark-theme) .current-weather .open-search-btn,
     body:not(.dark-theme) .footer {

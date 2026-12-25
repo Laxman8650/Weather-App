@@ -40,9 +40,7 @@ async function  handleCitySelection(place) {
                         forecastdata.current.is_day
                     );
                     cityName.textContent = place.name;
-                    cityLocation.textContent = place.admin1
-                    ? `${place.name}, ${place.admin1}`
-                    : place.name;
+                    cityLocation.textContent = formatPlace(place.name, place.admin1);
                     retryAction = null;
     }catch(error){
              showError(
@@ -99,10 +97,7 @@ async function loadLocationWeather(latitude, longitude){
                         "Current Location";
 
                     cityName.textContent = currLocationName;
-                    cityLocation.textContent = currentAddress.state &&
-                      currentAddress.state !== currLocationName
-                       ? `${currLocationName}, ${currentAddress.state}`
-                      : currLocationName;         
+                   cityLocation.textContent = formatPlace(currLocationName, currentAddress.state);   
     }catch(error){
     cityName.textContent = "Current Location";
     cityLocation.textContent = "Current Location";
@@ -129,6 +124,11 @@ function showError(message, title) {
     errorTitle.textContent = title;
 }
 
+function formatPlace(city, state) {
+    if (!state || state === city) return city;
+    const shortState = state.replace(/National Capital Territory( of Delhi)?/, "NCT");
+    return `${city}, ${shortState}`;
+}
 
 // 2. LOCATION FUNCTION
 
@@ -175,7 +175,7 @@ function getUserLocation() {
     );
 }
 
-const originalText = locationBtn.innerText;
+const originalText = locationBtn.textContent.trim();
 
 // 3. CITY SEARCH + DEBOUNCING
 
@@ -280,6 +280,7 @@ searchOverlay.addEventListener("click", (event) => {
         searchOverlay.classList.remove("active");
     }
 });
+ 
 
 
 // 6. ERROR MODAL EVENTS

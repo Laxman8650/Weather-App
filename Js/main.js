@@ -19,6 +19,8 @@ import "./theme.js";
 import "./carousel.js";
 import "./effects.js";
 import "./stack.js";
+import { drawSunArc } from "./sun-arc.js";
+
 
 let retryAction = null; 
 async function  handleCitySelection(place) {
@@ -30,6 +32,7 @@ async function  handleCitySelection(place) {
                     displayCurrentWeather(forecastdata);
                     animateWeatherText();
                     showForecast(forecastdata);
+                    drawSunArc(forecastdata);
                     animateForecast();
                     getWeatherCondition(forecastdata);
                     updateDate(forecastdata);
@@ -68,6 +71,7 @@ async function loadLocationWeather(latitude, longitude){
     displayCurrentWeather(locationData);
     animateWeatherText();
     showForecast(locationData);
+    drawSunArc(locationData);
     animateForecast();
     getWeatherCondition(locationData);
      updateDate(locationData);

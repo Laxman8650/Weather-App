@@ -2113,6 +2113,9 @@ body:not(.dark-theme) .search-results > div {
 
 @media (max-width: 700px) {
     /* ---------- 1. Page + layout ---------- */
+    body {
+    transition: none;
+}
     .container {
         width: 100%;
         margin: auto;
@@ -2458,7 +2461,10 @@ body:not(.dark-theme) .search-results > div {
     .stage .clock-card::before { display: none; }
     .stage .clock-card p { text-shadow: none; }
 
-    .stage #clock-time { font-size: 4rem; font-weight: 600; }
+    .stage #clock-time { 
+        /* font-family: "Doto", sans-serif; */
+        font-size: 4rem; font-weight: 600; 
+    }
     .stage #clock-ampm {
         font-weight: 600;
         color: inherit;
@@ -2567,6 +2573,29 @@ body:not(.dark-theme) .search-results > div {
     .forecast-chart { --wave-top: 70px; }
     .forecast-list  { min-height: 170px; }
 
+    /* sun-moon card */
+    .sun-card {
+    --sun: #FFB347;
+    padding: 1.25rem;
+    border-radius: 22px;
+    background: #0A0A0A;
+    border: 1px solid rgba(245, 242, 235, 0.12);
+    box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
+    color: #F5F2EB;
+    text-shadow: none;
+}
+.sun-card.is-night { --sun: #BFD7FF; }
+.sun-head, .sun-times { display: flex; justify-content: space-between; gap: 1rem; }
+.sun-head h2 { font-size: 1rem; }
+.sun-head p, .sun-times span { font-size: 0.8rem; opacity: 0.7; }
+.sun-times b { display: block; }
+.sun-times p:last-child { text-align: right; }
+.sun-card svg { display: block; width: 100%; max-width: 420px; margin: 0.5rem auto; }
+.sun-card path { fill: none; stroke-linecap: round; }
+.sun-horizon { stroke: rgba(245, 242, 235, 0.2); }
+.sun-track { stroke: rgba(245, 242, 235, 0.35); stroke-width: 2; stroke-dasharray: 1 7; }
+.sun-done { stroke: var(--sun); stroke-width: 3; stroke-dasharray: 0 100; }
+#sun-dot { fill: var(--sun); filter: drop-shadow(0 0 8px var(--sun)); }
     /* date ab clock mein hai, header wali chhupa do */
     .header .current-date { display: none; }
     /* ---------- 5. Light mode: frame white, text dark ---------- */
@@ -2671,14 +2700,14 @@ body:not(.dark-theme) .search-results > div {
         color: #FFFFFF !important;
         font-weight: 400;
     }
+    body .current-weather .footer {
+    background: #0A0A0A !important;
+    border: 1px solid rgba(245, 242, 235, 0.12) !important;
+    color: #F5F2EB !important;
+    border-radius: 22px;
+}
 }
 @media (max-width: 400px) {
-    body{
-         background-color: #e7ff9e;
-    }
-    .mobile-brand .brand-text {
-    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
-   }
     .forecast-day {
         padding: 0.2rem 0.1rem;
     }

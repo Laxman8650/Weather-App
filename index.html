@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Space+Grotesk:wght@300..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Manrope:wght@200..800&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Space+Grotesk:wght@300..700&display=swap"
       rel="stylesheet"
     />
 
@@ -368,6 +368,32 @@
                     </p>
                   </li>
                 </ul>
+              </div>
+            </section>
+            <section class="sun-card">
+              <div class="sun-head">
+                <h2 id="sun-title">Sun Path</h2>
+                <p id="sun-left">--</p>
+              </div>
+              <svg viewBox="0 0 300 125" aria-hidden="true">
+                <line class="sun-horizon" x1="5" y1="110" x2="295" y2="110" />
+                <path class="sun-track" d="M 30 110 A 120 95 0 0 1 270 110" />
+                <path
+                  class="sun-done"
+                  pathLength="100"
+                  d="M 30 110 A 120 95 0 0 1 270 110"
+                />
+                <circle id="sun-dot" cx="30" cy="110" r="9" />
+              </svg>
+              <div class="sun-times">
+                <p>
+                  <span id="sun-start-label">Sunrise</span
+                  ><b id="sun-start">--:--</b>
+                </p>
+                <p>
+                  <span id="sun-end-label">Sunset</span
+                  ><b id="sun-end">--:--</b>
+                </p>
               </div>
             </section>
           </div>

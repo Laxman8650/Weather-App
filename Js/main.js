@@ -20,6 +20,7 @@ import "./carousel.js";
 import "./effects.js";
 import "./stack.js";
 import { drawSunArc } from "./sun-arc.js";
+import "./scroll-reveal.js";
 
 
 let retryAction = null; 

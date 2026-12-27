@@ -2333,8 +2333,8 @@ body.dark-theme #open-search i {
         background-image:
             radial-gradient(130% 480px at 30% 0%,
                 rgba(150, 175, 20, 0.18), transparent 75%),
-            radial-gradient(90% 420px at 100% 45%,
-                rgba(130, 155, 15, 0.15), transparent 75%),
+            radial-gradient(90% 420px at 50% 40%,
+                rgba(130, 155, 15, 0.20), transparent 75%),
             radial-gradient(120% 380px at 50% 100%,
                 rgba(150, 175, 20, 0.16), transparent 75%) !important;
     }
@@ -2387,6 +2387,14 @@ body.dark-theme #open-search i {
         background: #007FFF !important;
         border-color: rgba(255, 255, 255, 0.55);
         box-shadow: 0 0 14px rgba(0, 127, 255, 0.7) !important;
+    }
+    .scroll-fade {
+        transition: opacity 0.4s ease, translate 0.4s ease;
+    }
+
+    .scroll-fade.is-out {
+        opacity: 0;
+        translate: 0 10px;
     }
     body:not(.dark-theme) #theme-toggle > i {
         color: #FFFFFF !important;
@@ -2637,11 +2645,12 @@ body.dark-theme #open-search i {
    .stage .forecast {
         width: 100%;
         margin-top: 0;
+        margin-bottom: 1.3rem;
         padding: 1.25rem 0.5rem;
         border-radius: 22px;
         background: #0A0A0A;
         border: 1px solid rgba(245, 242, 235, 0.12);
-       box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
         overflow: hidden;
         color: #FFFFFF;
         --color-muted: rgba(255, 255, 255, 0.7);
@@ -2655,6 +2664,7 @@ body.dark-theme #open-search i {
 
     /* sun-moon card */
     .sun-card {
+        display: block;
     --sun: #FFB347;
     padding: 1.25rem;
     border-radius: 22px;
@@ -2785,12 +2795,8 @@ body.dark-theme #open-search i {
     color: #F5F2EB !important;
     border-radius: 20px;
 }
-/* body.dark-theme .current-weather .weather-info,
-    body.dark-theme .stage .forecast,
-    body.dark-theme .stage .sun-card,
-    body.dark-theme .stage .clock-card {
-       box-shadow: rgba(138, 138, 138, 0.35) 0px 5px 15px;
-} */
+
+}
 @media (max-width: 400px) {
     .forecast-day {
         padding: 0.2rem 0.1rem;

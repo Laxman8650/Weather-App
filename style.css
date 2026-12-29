@@ -2084,7 +2084,13 @@ body:not(.dark-theme) .search-results > div {
 ========================================= */
 
 
-@media (max-width: 1000px) {
+/* File: style.css */
+/* Section 16: purana "@media (max-width: 1000px) { ... }" wala
+   POORA block hata kar ye paste karo */
+
+@media (max-width: 1100px) {
+
+    /* ---------- Tablet + Mobile dono ---------- */
     .current-weather {
         grid-template-columns: 1fr;
         min-height: 0;
@@ -2093,7 +2099,7 @@ body:not(.dark-theme) .search-results > div {
         transform: none;
     }
 
-    /* Hero + status ab upar-neeche */
+    /* Hero + status upar-neeche */
     .current-weather-content {
         grid-template-columns: 1fr;
     }
@@ -2102,16 +2108,123 @@ body:not(.dark-theme) .search-results > div {
         justify-self: center;
     }
 
-    /* Weather pehle, sidebar baad mein, footer sabse last */
+    /* Weather pehle, sidebar baad mein, footer last */
     .stage     { order: 1; }
     .left-col  { order: 2; }
     .footer    { order: 3; }
 
-    /* Tablet par sidebar + clock side-by-side */
+    /* Sidebar + clock side-by-side */
     .left-col {
         display: grid;
         grid-template-columns: 1fr 1fr;
         align-items: start;
+    }
+
+    /* ---------- Sirf Tablet (701px - 1100px) ---------- */
+    @media (min-width: 701px) {
+     .header {
+            position: relative;
+        }
+        /* warna animation ke time logo apni jagah se uchhlega */
+        .current-weather .header .header-info {
+            animation: none;
+        }
+        .mobile-brand {
+            display: flex;
+            align-items: center;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+        .brand-a {
+            font-size: 1.4em;
+        }
+        .brand-mos {
+            position: relative;
+            display: inline-block;
+        }
+        .mobile-brand .brand-mos i {
+            position: absolute;
+            left: 50%;
+            bottom: 74%;
+            translate: -50% 0;
+            font-size: 0.75em;
+            color: #f5a623;
+        }
+
+        /* sidebar wala Atmos hata do, taaki do baar na dikhe */
+        .sidebar .logo-text {
+            display: none;
+        }
+        .current-weather {
+            min-height: 100vh;
+            grid-template-rows: 1fr auto auto;
+        }
+
+        /* Hero left, Status right */
+        .current-weather-content {
+            grid-template-columns: minmax(0, 1fr) 300px;
+            align-items: center;
+        }
+        .status-block {
+            max-width: none;
+        }
+        .weather-tip {
+            margin-top: 1.5rem;
+        }
+        .weather-tip p {
+            margin-left: 0;
+        }
+
+        /* Temperature */
+        .current-temp {
+            white-space: nowrap;
+        }
+        .temp-number {
+            font-size: clamp(4.5rem, 10vw, 7rem);
+        }
+
+        /* Forecast: max upar, min neeche */
+       .forecast-temp {
+            font-size: 0.75rem;
+        }
+        .max-temp {
+            font-size: clamp(0.95rem, 2vw, 1.35rem);
+        }
+        .min-temp {
+            font-size: clamp(0.7rem, 1.3vw, 0.9rem);
+        }
+        .forecast-day {
+            padding-inline: 0;
+        }
+        .forecast-list {
+            min-height: 200px;
+        }
+
+        /* Sidebar aur clock ki height barabar */
+        .left-col {
+            align-items: stretch;
+        }
+        .clock-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        #clock-time {
+            font-size: clamp(4rem, 8vw, 5.5rem);
+        }
+        #clock-ampm {
+            font-size: 1.3rem;
+        }
+        .clock-day {
+            margin-top: 1rem;
+            font-size: 1.3rem;
+        }
     }
 }
 

@@ -2079,6 +2079,34 @@ body:not(.dark-theme) .search-results > div {
     .current-weather.data-in .forecast-wave { animation: none; }
 }
 
+@media (min-width: 1101px) and (max-width: 1400px) and (min-height: 900px) {
+    .current-weather {
+        zoom: 1.2;
+        min-height: calc(100vh / 1.2);
+    }
+    .current-weather-content {
+        margin-top: 1.5rem;      /* sidebar ke saath upar se shuru */
+    }
+    .forecast {
+        margin-block: 2rem auto; /* hero ke paas rahe */
+    }
+}
+@media (min-width: 1700px) and (min-height: 900px) {
+    .current-weather {
+        zoom: 1.35;
+        min-height: calc(100vh / 1.35);   /* warna scroll aayega */
+    }
+    .current-weather-content {
+        margin-top: 2rem;                 /* sidebar ke saath upar se shuru */
+    }
+}
+@media (min-width: 2400px) and (min-height: 1300px) {
+    .current-weather {
+        zoom: 1.8;
+        min-height: calc(100vh / 1.8);
+    }
+}
+
 /* =========================================
    16. RESPONSIVE
 ========================================= */
@@ -2773,7 +2801,8 @@ body.dark-theme #open-search i {
         color: #00f0ff;
     }
     .forecast-chart { --wave-top: 70px; }
-    .forecast-list  { min-height: 170px; }
+    .forecast-list  { min-height: 200px; }
+    .wave-dot::after { height: 70px; }   
 
     /* sun-moon card */
     .sun-card {
@@ -2908,7 +2937,19 @@ body.dark-theme #open-search i {
     color: #F5F2EB !important;
     border-radius: 20px;
 }
-
+    body .theme-switch .theme-toggle {
+        border-radius: 999px;
+        transition:
+            width 0.25s ease,
+            translate 0.35s ease-in-out,
+            background-color 0.35s ease-in-out,
+            border-color 0.35s ease-in-out,
+            box-shadow 0.35s ease-in-out;
+    }
+    
+    body .theme-switch .theme-toggle {
+        border-radius: 999px;   /* stretch hone par pill shape */
+    }
 }
 @media (max-width: 400px) {
     .forecast-day {

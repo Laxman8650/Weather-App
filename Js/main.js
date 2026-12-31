@@ -25,6 +25,7 @@ import "./scroll-reveal.js";
 
 let retryAction = null; 
 async function  handleCitySelection(place) {
+     searchInput.blur();   
      searchOverlay.classList.remove("active");
      loadingEffect.classList.add("active");
      tempInfo.classList.remove("show-divider");
@@ -257,6 +258,12 @@ searchInput.addEventListener("input", (event) => {
 
 // 4. LOCATION BUTTON EVENTS
 
+searchInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        searchInput.blur();
+    }
+});
+
 locationBtn.addEventListener("click", () => { 
     getUserLocation();
 });
@@ -267,6 +274,7 @@ tryAgain.addEventListener("click", () => {
     retryAction();
     }
 });
+
 
 
 // 5. SEARCH OVERLAY EVENTS

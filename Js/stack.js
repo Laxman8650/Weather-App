@@ -32,6 +32,7 @@ cards.forEach((card) => {
     let dx = 0;
 
     card.addEventListener("pointerdown", (e) => {
+        stack.classList.add("touched");
         startX = e.clientX;
         dx = 0;
         card.setPointerCapture(e.pointerId);

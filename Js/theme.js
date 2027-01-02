@@ -28,13 +28,16 @@ themeToggle.addEventListener("click", () => {
    if (!window.matchMedia("(max-width: 700px)").matches) return;
 
    const isDark = document.body.classList.contains("dark-theme");
+   const from = isDark ? "0px" : "40px";   // purani position
+   const to = isDark ? "40px" : "0px";     // nayi position
 
    themeToggle.animate(
      [
-       { width: "44px", translate: isDark ? "0px" : "40px" },   // shuru
-       { width: "84px", translate: "0px", offset: 0.5 },        // poora stretch
-       { width: "44px", translate: isDark ? "40px" : "0px" },   // wapas gol
+       { width: "44px", translate: from },
+       { width: "84px", translate: "0px", offset: 0.45 },  // poora khincha
+       { width: "84px", translate: "0px", offset: 0.6 },   // thoda ruka
+       { width: "44px", translate: to },                   // circle ban gaya
      ],
-     { duration: 500, easing: "ease-in-out" }
+     { duration: 900, easing: "ease-in-out" }
    );
 });
